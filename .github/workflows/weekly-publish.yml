@@ -14,9 +14,12 @@ name: Weekly publish (rebuild site)
 
 on:
   schedule:
-    # 13:00 UTC every Monday (~08:00 ET / 07:00 CT). GitHub cron can drift a few
-    # minutes under load; that's fine for a weekly blog.
-    - cron: '0 13 * * 1'
+    # Monday ~05:09 UTC. Deliberately EARLY: GitHub scheduled workflows drift
+    # heavily under load (observed 2026-06-29: a 13:00 job ran at 16:38, +3.6h).
+    # The newsletter (Buttondown RSS-to-email) sends Monday 13:00 UTC, so the
+    # rebuild must be safely done before then — an early slot gives a ~8h buffer
+    # even with large drift. Off-peak minute (:09) also reduces contention.
+    - cron: '9 5 * * 1'
   workflow_dispatch: {} # allow manual "publish now" from the Actions tab
 
 permissions:
