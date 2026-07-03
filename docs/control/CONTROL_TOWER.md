@@ -150,7 +150,11 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
    (el rebuild ya corre 05:09 UTC, con colchón), **⚠️ SKIP OLD ITEMS** (si no, envía A0+E1 a todos), behavior
    **"Create a draft"** (revisar 1er envío) → luego auto-send. **Custom domain SÍ:** operador inicia "sending
    domain" en Buttondown → **me pasa los DNS** → yo los aplico en Route53 (fusiono SPF con ImprovMX si aplica +
-   DMARC). **Para probar E2E:** tras configurar, encolar **C1** con `pubDate` **2026-07-06**. Dominio: Growth.
+   DMARC). **Para probar E2E:** tras configurar, encolar **C1** con `pubDate` **2026-07-06**.
+   **☑️ Checklist operador (tracked 2026-07-03):** ① ¿RSS-to-email configurado? (feed + Weekly·Mon 13:00 UTC +
+   skip-old + "Create a draft") — **pendiente**; ② ¿custom sending domain iniciado en Buttondown? → **pasar los DNS
+   al agente** (DKIM CNAMEs, return-path/MAIL-FROM, include SPF si pide) para aplicarlos en Route53 — **pendiente**.
+   Dominio: Growth.
 2. **Fase 2 social (LinkedIn Page + X) + Search Console** — social bloqueada: **crear las cuentas** `@mizolutions`
    + elegir scheduler (Publer/Buffer); GSC: solicitar indexación de `/`, `/misael`, `/trinitrade`. Dominio: Growth/SEO.
 3. **Deuda menor:** Analytics OFF (S-05), 404 solo EN (S-06), `www`→apex (S-09), Vercel Hobby→Pro a decidir (S-08).
