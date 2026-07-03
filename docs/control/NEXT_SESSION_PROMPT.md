@@ -6,25 +6,23 @@
 > cada sesión. Fuente de verdad: [CONTROL_TOWER.md](CONTROL_TOWER.md) +
 > [RAID.md](RAID.md) + [ROADMAP.md](ROADMAP.md).
 >
-> **▶️ ESTADO (cierre 2026-06-25):** el sitio está **LIVE en `https://mizolutions.com`**
+> **▶️ ESTADO (cierre 2026-07-02):** el sitio está **LIVE en `https://mizolutions.com`**
 > (Astro 5 estático en Vercel, bilingüe EN/ES, DNS Route53→Vercel + SSL). Repo
-> `mizolutions/site` **público**, `main` = `f411328`, árbol limpio, build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
-> **Sesión 2026-06-25:** (1) **cron de publicación ACTIVADO + probado** (Deploy Hook + secret `VERCEL_DEPLOY_HOOK`;
-> `workflow_dispatch` → success, hook HTTP 201) → **Fase 0 100% operativa**, rebuild semanal lunes 13:00 UTC.
-> (2) **S-20 email — recepción FUNCIONAL** vía **ImprovMX** (descartado Zoho, sin free): MX+SPF en Route53 (INSYNC,
-> TXT de Google preservado), `ping@`→Gmail validado → **CTA desbloqueado**. Pendiente OPCIONAL: "responder como ping@".
-> (3) **S-04 OG image**: tarjeta de marca 1200×630 (`sharp` desde SVG, `scripts/build-og.mjs`) cableada site-wide
-> (`og:image`+`twitter:image`+`summary_large_image`). (4) **Buttondown APROBADO** → Fase 1 newsletter desbloqueada;
-> `/newsletter.xml` verificado live+válido (HTTP 200), form OK.
+> `mizolutions/site` **público**, `main` = `d0e7635`, árbol limpio, build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
+> **Sesión 2026-07-02:** (1) **el cron corrió SOLO el lunes 2026-06-29** (evento `schedule`) → success = Fase 0
+> probada de forma autónoma. (2) **Hallazgo:** drift de GHA **+3.6h** (programado 13:00, corrió 16:38 UTC) → moví el
+> rebuild a **lunes 05:09 UTC** (`9 5 * * 1`, colchón anti-drift) para que termine antes del envío del newsletter.
+> (3) **Decisiones Fase 1 FIJADAS:** newsletter **lunes 13:00 UTC**, **custom domain SÍ** (yo cableo DNS), **borrador
+> primero**→auto-send, Buttondown **desde cero**. **Sesiones previas:** Fase 0 (cron+feeds+gate), S-20 email entrante
+> (ImprovMX, CTA OK), S-04 OG image site-wide, Buttondown aprobado.
 >
-> **▶️ FOCO PRÓXIMA SESIÓN:** (a) **▶️ Fase 1 newsletter — CONFIGURAR** (Buttondown ya aprobado): operador activa
-> add-on **RSS-to-email** (+$9/mo) → feed `https://mizolutions.com/newsletter.xml`, cadencia **Weekly·Monday ≥15:00
-> UTC** (tras el rebuild 13:00), **⚠️ SKIP OLD ITEMS** (si no, manda A0+E1 a todos), behavior draft-first→auto-send;
-> **2 decisiones pendientes** (el operador canceló las preguntas): (a) custom-domain sending → yo cableo DKIM/SPF en
-> Route53 (fusionar SPF con ImprovMX si aplica) vs default Buttondown; (b) draft-first vs auto-send. (b) **Fase 2
-> social** crear LinkedIn Page + X `@mizolutions` + scheduler; (c) **Search Console** indexación; (d) deuda menor
-> (S-05 analytics, S-06 ES 404, S-09 www→apex, S-08 Hobby→Pro). Publicar siguiente post = `draft:false` + `pubDate`
-> de lunes futuro.
+> **▶️ FOCO PRÓXIMA SESIÓN:** (a) **▶️ Fase 1 newsletter** — el operador configura **Buttondown RSS-to-email**
+> (feed `https://mizolutions.com/newsletter.xml`, **Weekly · Monday 13:00 UTC**, **⚠️ skip-old**, **"Create a
+> draft"**) + inicia **custom sending domain** → **me pasa los DNS** → yo los aplico en Route53 (fusiono SPF con
+> ImprovMX + DMARC); **luego encolar C1** (`draft:false` + `pubDate` **2026-07-06**) para **probar E2E** (cron→feed
+> →borrador Buttondown→review). (b) **Fase 2 social** (crear LinkedIn Page + X + scheduler); (c) **Search Console**
+> indexación; (d) deuda menor (S-05 analytics, S-06 ES 404, S-09 www→apex, S-08 Hobby→Pro). Pendiente OPCIONAL:
+> "responder como ping@".
 
 ---
 
@@ -56,31 +54,33 @@ los preparas y me pides OK antes de aplicar a producción.
   sin humo. Audiencia: CTOs, Tech Leads, Founders.
 
 ## 2. Estado al cerrar (verificar con `git status -sb`)
-- `main` = `f411328`, en sync, build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
+- `main` = `d0e7635`, en sync, build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
 - **0 incidencias bloqueantes.** Páginas: home, blog, **`/misael` (CV)**, **`/trinitrade` (caso de estudio)**, todas EN+ES.
 - **SEO**: JSON-LD + Google Search Console verificado (TXT) + sitemap (procesando) + 3 feeds RSS + **OG image** (S-04 ✅, tarjeta de marca site-wide, `summary_large_image`).
 - **Blog**: **2 posts LIVE** (A0 + **E1**) + **31 drafts** en cola; programa 33/33 completo. Publicar el siguiente = `draft:false` + `pubDate` de **lunes futuro** (lo revela el rebuild del lunes).
-- **Automatización (Fase 0)**: gate `draft`+`pubDate` en `src/utils/posts.ts`; feeds `/rss.xml` `/es/rss.xml` `/newsletter.xml`; cron `weekly-publish.yml` **ACTIVO ✅** (secret `VERCEL_DEPLOY_HOOK` cargado, probado HTTP 201). Diseño en [BLOG_PLAN §8](BLOG_PLAN.md).
+- **Automatización (Fase 0)**: gate `draft`+`pubDate` en `src/utils/posts.ts`; feeds `/rss.xml` `/es/rss.xml` `/newsletter.xml`; cron `weekly-publish.yml` **ACTIVO ✅** — **corrió solo el 2026-06-29** (success); movido a **lunes 05:09 UTC** (`9 5 * * 1`) por drift de GHA (+3.6h observado). Diseño en [BLOG_PLAN §8](BLOG_PLAN.md).
 - **Email (S-20)**: **recepción FUNCIONAL ✅** — `ping@mizolutions.com` recibe vía **ImprovMX** (MX+SPF en Route53) → Gmail. Pendiente OPCIONAL: "responder como ping@".
-- **Newsletter (S-03 / Fase 1)**: **Buttondown APROBADO ✅**; form OK; feed `/newsletter.xml` live+válido. **Falta configurar RSS-to-email** (ver §3).
+- **Newsletter (S-03 / Fase 1)**: **Buttondown APROBADO ✅**; form OK; feed `/newsletter.xml` live+válido. Decisiones FIJADAS. **Falta configurar RSS-to-email** (ver §3).
 
 
-## 3. ▶️ PENDIENTE PRINCIPAL — Fase 1 newsletter (Buttondown ya aprobado)
-Repo **listo** (feed live+válido, form OK). Es **colaborativo**: el operador configura el dashboard de Buttondown;
-el agente cablea DNS de entregabilidad si se elige custom-domain.
+## 3. ▶️ PENDIENTE PRINCIPAL — Fase 1 newsletter (Buttondown aprobado; decisiones FIJADAS 2026-07-02)
+Repo **listo** (feed live+válido, form OK). **Colaborativo:** el operador configura el dashboard de Buttondown;
+el agente cablea el DNS de entregabilidad (custom domain **SÍ**). Decisiones ya tomadas: Monday 13:00 UTC · custom
+domain sí · borrador-primero.
 1. **Operador (Buttondown):** activar add-on **RSS-to-email** (+$9/mo) → nuevo feed
    `https://mizolutions.com/newsletter.xml`.
-2. **Operador:** cadencia **Weekly · Monday**, hora **≥15:00 UTC** (después del rebuild del cron, 13:00 UTC, para
-   que el post de la semana ya esté en el feed).
+2. **Operador:** cadencia **Weekly · Monday · 13:00 UTC** (el rebuild ya corre 05:09 UTC, así que el post de la
+   semana ya está en el feed — con colchón anti-drift).
 3. **Operador:** **⚠️ activar "Skip old items"** — si no, el primer poll envía A0+E1 (ya publicados) a todos.
-4. **Operador (decisión a):** behavior **"Create a draft"** para el 1er envío (revisar maqueta bilingüe) → luego
-   **"Send automatically"**. (O auto-send directo.)
-5. **Decisión b — envío desde dominio (entregabilidad):** si se quiere `from @mizolutions.com`, el operador inicia
-   "custom/sending domain" en Buttondown → pasa los DNS al **agente** → se aplican en Route53 (`Z062327723TCUEVA9TY8M`).
-   ⚠️ Si Buttondown pide un **include SPF en el apex**, **fusionarlo** con el de ImprovMX en UN solo TXT
-   (`v=spf1 include:spf.improvmx.com include:<buttondown> ~all`) — el dominio admite un solo SPF. Los DKIM suelen ser
-   CNAMEs en subdominio (no chocan). Añadir DMARC `_dmarc` (`v=DMARC1; p=none; rua=mailto:ping@mizolutions.com`).
-6. **Test:** suscribirse con un email + verificar que el digest del lunes llega bien (bilingüe EN arriba / ES abajo).
+4. **Operador:** behavior **"Create a draft"** para el 1er envío (revisar maqueta bilingüe) → luego **"Send
+   automatically"**.
+5. **Custom domain (envío desde `@mizolutions.com`):** el operador inicia "custom/sending domain" en Buttondown →
+   **pasa los DNS al agente** → se aplican en Route53 (`Z062327723TCUEVA9TY8M`). ⚠️ Si Buttondown pide un **include
+   SPF en el apex**, **fusionarlo** con el de ImprovMX en UN solo TXT
+   (`v=spf1 include:spf.improvmx.com include:<buttondown> ~all`) — el dominio admite un solo SPF. Los DKIM suelen
+   ser CNAMEs en subdominio (no chocan). Añadir DMARC `_dmarc` (`v=DMARC1; p=none; rua=mailto:ping@mizolutions.com`).
+6. **Probar E2E:** encolar **C1** (`draft:false` + `pubDate` **2026-07-06**) → el cron lo revela ese lunes →
+   Buttondown crea el **borrador bilingüe** → revisar (EN arriba / ES abajo) → enviar. Luego cambiar a auto-send.
 
 ## 4. Otros pendientes (ver [ROADMAP](ROADMAP.md) → Now/Next)
 - **S-21 / S-22 (humano):** crear LinkedIn page + X `@mizolutions`. Al existir,

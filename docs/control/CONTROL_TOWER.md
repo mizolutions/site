@@ -5,9 +5,19 @@
 > **Owner:** tú (single operator). **Cadencia:** actualizar al inicio Y al cierre
 > de cada sesión que toque el sitio.
 >
-> **Última actualización:** 2026-06-25 (**cron ACTIVO + email entrante + OG image; Buttondown APROBADO**). El sitio
+> **Última actualización:** 2026-07-02 (**cron corrió solo ✅ + movido a temprano; decisiones Fase 1 fijadas**). El sitio
 > sigue **LIVE en `https://mizolutions.com`** (Astro 5 estático en Vercel, bilingüe EN/ES). Repo
-> `mizolutions/site` (**público**), `main` = `f411328`, build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
+> `mizolutions/site` (**público**), `main` = `d0e7635`, build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
+>
+> **🟢 Sesión 2026-07-02 — cron validado en la vida real + preparación Fase 1 newsletter.**
+> (1) **El cron corrió SOLO el lunes 2026-06-29** (evento `schedule`) → **success**: Fase 0 probada de forma
+> autónoma, no solo con disparo manual. (2) **⚠️ Hallazgo:** GitHub programó el job a las 13:00 UTC pero lo ejecutó
+> a las **16:38 UTC (~3.6h de drift)** — típico de los cron de GHA. **Fix:** moví el rebuild a **lunes 05:09 UTC**
+> (`9 5 * * 1`, off-peak, ~8h de colchón) para que termine mucho antes del envío del newsletter (13:00 UTC), robusto
+> al drift. (3) **Decisiones Fase 1 FIJADAS** (con el operador): newsletter **lunes 13:00 UTC** (8am ET), **custom
+> domain SÍ** (yo cableo DNS con valores de Buttondown), **borrador primero** → luego auto-send, Buttondown se
+> configura **desde cero**. **PENDIENTE (arranca próxima sesión):** el operador configura RSS-to-email en Buttondown
+> + inicia custom domain y me pasa los DNS → yo los aplico en Route53. Ver Top-3 #1. 1 commit (`d0e7635`).
 >
 > **🟢 Sesión 2026-06-25 — Fase 0 ACTIVADA + email entrante (S-20) + OG image (S-04); Buttondown aprobado al cierre.**
 > (A) El operador creó el Deploy Hook en Vercel + cargó el secret `VERCEL_DEPLOY_HOOK`; disparé `weekly-publish.yml`
@@ -134,13 +144,13 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 > Ordenado por impacto × oportunidad. Backlog completo (S-01..S-23) en
 > [RAID §I](RAID.md) + [ROADMAP](ROADMAP.md).
 
-1. **▶️ Fase 1 newsletter — CONFIGURAR (Buttondown YA APROBADO ✅ 2026-06-25)** — repo **listo**: feed
-   `/newsletter.xml` live+válido (HTTP 200, bilingüe) + form de suscripción OK (`buttondown.com/.../mizolutions`).
-   **Pendiente operador (dashboard Buttondown):** activar add-on **RSS-to-email** (+$9/mo) → feed
-   `https://mizolutions.com/newsletter.xml`, cadencia **Weekly · Monday ≥15:00 UTC** (después del rebuild 13:00),
-   **⚠️ SKIP OLD ITEMS** (si no, envía A0+E1 a todos en el 1er poll), behavior **draft primero → luego auto-send**.
-   **2 decisiones:** (a) custom-domain sending (yo cableo DKIM/SPF en Route53 con valores de Buttondown; fusionar
-   SPF con ImprovMX si aplica) vs default Buttondown; (b) draft-first vs auto-send directo. Dominio: Growth.
+1. **▶️ Fase 1 newsletter — CONFIGURAR (Buttondown aprobado; decisiones FIJADAS 2026-07-02)** — repo **listo**
+   (feed `/newsletter.xml` live+válido, form OK). **Pendiente operador (dashboard Buttondown):** activar add-on
+   **RSS-to-email** (+$9/mo) → feed `https://mizolutions.com/newsletter.xml`, cadencia **Weekly · Monday 13:00 UTC**
+   (el rebuild ya corre 05:09 UTC, con colchón), **⚠️ SKIP OLD ITEMS** (si no, envía A0+E1 a todos), behavior
+   **"Create a draft"** (revisar 1er envío) → luego auto-send. **Custom domain SÍ:** operador inicia "sending
+   domain" en Buttondown → **me pasa los DNS** → yo los aplico en Route53 (fusiono SPF con ImprovMX si aplica +
+   DMARC). **Para probar E2E:** tras configurar, encolar **C1** con `pubDate` **2026-07-06**. Dominio: Growth.
 2. **Fase 2 social (LinkedIn Page + X) + Search Console** — social bloqueada: **crear las cuentas** `@mizolutions`
    + elegir scheduler (Publer/Buffer); GSC: solicitar indexación de `/`, `/misael`, `/trinitrade`. Dominio: Growth/SEO.
 3. **Deuda menor:** Analytics OFF (S-05), 404 solo EN (S-06), `www`→apex (S-09), Vercel Hobby→Pro a decidir (S-08).
@@ -164,7 +174,7 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 
 | Hecho | Valor |
 |---|---|
-| Repo | `mizolutions/site` (**público**, build-in-public), `main` = `f411328` |
+| Repo | `mizolutions/site` (**público**, build-in-public), `main` = `d0e7635` |
 | Local | `/home/dc-user/workspace/mizolutions-site` (sibling del trading-system, **fuera** del workspace VS Code) |
 | Stack | Astro 5 estático, TypeScript, CSS tokens a mano, i18n EN/ES |
 | Hosting | Vercel (plan **Hobby** — ⚠️ uso comercial pide **Pro** por ToS) |
