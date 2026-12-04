@@ -13,7 +13,7 @@ backLabel: ← Home
 
 **Role:** sole architect, builder, and operator (SRE / DevOps / quant research).
 
-**Stack:** AWS · ECS Fargate · RDS/TimescaleDB · CDK (IaC) · GitHub Actions + OIDC + CodeBuild · Grafana · CloudWatch · Alpaca API · Python 3.12 / FastAPI.
+**Stack:** AWS · ECS Fargate · RDS PostgreSQL · CDK (IaC) · GitHub Actions + OIDC + CodeBuild · Grafana · CloudWatch · Alpaca API · Python 3.12 / FastAPI.
 
 <p>
   <a href="https://github.com/mizolutions/trinitrade">Source on GitHub →</a>
@@ -29,12 +29,13 @@ backLabel: ← Home
 4. [Observability &amp; SRE (the money path)](#4-observability-monitoring--sre)
 5. [Evolution &amp; resilience](#5-evolution--resilience-real-incidents-real-fixes)
 6. [The honest result: no edge](#6-the-part-most-portfolios-hide-i-proved-there-was-no-edge--and-stopped)
+7. [Post-closure audit: known defects](#7-post-closure-audit-what-the-tests-and-the-live-run-did-not-show)
 
 </nav>
 
 ## 1. Executive summary
 
-**Trinitrade is a production-grade algorithmic-trading platform I designed, built, and ran end-to-end** — from market-data ingestion to live order execution with real capital — as a single operator.
+**Trinitrade is a production-grade algorithmic-trading platform I designed, built, and ran end-to-end** — from market-data ingestion to order submission against a live, real-money brokerage account — as a single operator.
 
 The interesting part is **not** that it makes money (it doesn't, and I can prove I was rigorous about that — see §6). The interesting part is that it's a **real reliability problem solved like a senior SRE would solve it**: a financial system that must be **correct, observable, auditable, and cheap to run**, operated safely by one person, with every decision captured in an Architecture Decision Record (ADR).
 
@@ -49,8 +50,8 @@ The interesting part is **not** that it makes money (it doesn't, and I can prove
 Everything is **Infrastructure as Code** (AWS CDK, Python) — **19 CloudFormation stacks**, zero click-ops. The whole platform can be destroyed and recreated from the repo.
 
 <figure>
-  <img src="/trinitrade/diagrams/a1-aws-topology.svg" alt="AWS topology diagram: clients to Route53 to Application Load Balancer to ECS Fargate task to RDS TimescaleDB, with CloudWatch, Grafana, an EventBridge cost-auto-stop scheduler, and a GitHub OIDC to CodeBuild deploy path" loading="lazy" />
-  <figcaption>AWS topology — one account, 100% IaC. Route53 → ALB → Fargate → TimescaleDB, with the cost-auto-stop scheduler and the keyless CI/CD path annotated.</figcaption>
+  <img src="/trinitrade/diagrams/a1-aws-topology.svg" alt="AWS topology diagram: clients to Route53 to Application Load Balancer to ECS Fargate task to RDS PostgreSQL, with CloudWatch, Grafana, an EventBridge cost-auto-stop scheduler, and a GitHub OIDC to CodeBuild deploy path" loading="lazy" />
+  <figcaption>AWS topology — one account, 100% IaC. Route53 → ALB → Fargate → RDS PostgreSQL, with the cost-auto-stop scheduler and the keyless CI/CD path annotated.</figcaption>
 </figure>
 
 | Decision | What I chose | Why |
@@ -80,13 +81,14 @@ Everything is **Infrastructure as Code** (AWS CDK, Python) — **19 CloudFormati
 
 ## 3. Data pipeline & storage
 
-Market data is time-series by nature, so the store is **TimescaleDB** (a PostgreSQL extension) on RDS.
+Market data is time-series by nature, so the schema was designed for **TimescaleDB** (a PostgreSQL extension). **Production did not run it.** RDS does not ship the extension, so the migrations check for it and skip the hypertable, continuous-aggregate and compression setup when it is missing. Production ran plain PostgreSQL tables on RDS; TimescaleDB ran only in local development and CI.
 
-**Why TimescaleDB over the alternatives:**
+**Why the design targeted TimescaleDB:**
 
 - vs **DynamoDB**: I need *range queries over time* + aggregations (OHLCV bars, rolling windows) — that's relational/SQL territory, not key-value.
-- vs **plain RDS Postgres**: TimescaleDB's **hypertables** auto-partition by time and give continuous aggregates, so daily/intraday bars stay fast as the dataset grows, with no manual sharding.
-- The research datasets reached **~2,600 daily bars per name across a 736-name survivorship-free S&P 500 panel (2016–2026)** — enough that naive table scans would hurt; hypertables kept it boring (which is the goal).
+- vs **plain Postgres**: TimescaleDB's **hypertables** auto-partition by time and give continuous aggregates, so daily/intraday bars would stay fast as the dataset grows, with no manual sharding.
+
+**Why plain PostgreSQL was enough in practice:** production stored bars for a handful of symbols. The research datasets were larger — **~2,600 daily bars per name across a 736-name survivorship-free S&P 500 panel (2016–2026)** — but they never touched the database: they lived in CSV files read with pandas.
 
 The ingestion path has an **integrity guard** (e.g. it flags any single-day return < −50% as a likely split/spin-off data artifact) — because in finance, *bad data silently produces confident-but-wrong results*.
 
@@ -182,6 +184,35 @@ I ran a **pre-registered, multiple-comparisons-aware research program** to find 
 **The result: all 7 families were NO-GO** vs simply holding the market (passive SPY). One looked promising — a post-earnings-drift signal with a very high statistical significance (*t* ≈ 5.7) — until a **$0 control test** showed the "edge" was just market beta in disguise, not harvestable alpha. So I **concluded the program with a capstone decision and stopped**, rather than curve-fitting a loser into a false win.
 
 > Why this matters for an SRE/Lead role: the same discipline that stops me from p-hacking a backtest is the discipline that stops me from shipping a "probably fine" change to production. **Measuring honestly and stopping on the evidence is the senior skill.** A clean, well-documented negative is a *success* of method.
+
+## 7. Post-closure audit: what the tests and the live run did not show
+
+Five months after closing the project I re-read the money path end to end (signal → risk → order → fill → exit). The code passes its gates (lint, type-check ratchet, 1,672 tests). The read-through still found **eight latent defects**. They are documented and **not fixed**: the system is retired and will not run again.
+
+**Why nothing surfaced live.** In 14 live sessions the broker never accepted an order. The one organic signal produced an order below the broker's $1 minimum, which was rejected. No order was ever filled live; fills happened only in paper trading. Almost every defect lives after the point "order accepted".
+
+| # | Defect | Evidence |
+|---|---|---|
+| D1 | The nightly auto-stop shut the app down, and on shutdown the app cancelled every open order. Strategies fired after the close, so their day orders waited for the next open and could not survive the night. | Reading |
+| D2 | Backtest and live ran different implementations of each strategy (entry rule, filters, exits, sizing, fill timing). | Reading |
+| D3 | The SMA strategy evaluated without refreshing its bars. | Probe |
+| D4 | Fractional positions got no broker-side stop. | Reading |
+| D5 | Fill slippage was never persisted (an in-place JSONB mutation the ORM does not track). | Probe |
+| D6 | Realtime 1-minute bars would have been stored as daily bars. | Reading |
+| D7 | Risk state lived in memory and was lost on the daily restart, so the drawdown limit only measured falls within one session. | Reading |
+| D8 | The in-process trailing stop never armed. | Probe |
+
+D4 and D8 combine: with the small capital deployed, every position would have been fractional, with no stop-loss at the broker or in the process.
+
+Three lessons, in the same spirit as §5:
+
+- **A quiet live run proves little about a path that never executed.** Live operation exercised deploys, schedules, alarms and cost, and the trading path only up to order submission.
+- **Tests can encode the bug.** The trailing-stop tests seeded the state the code failed to initialise, and the slippage test used the one input that works. Passing tests executed both defective lines.
+- **A cost lever can have a side effect nobody tested.** Scaling to zero every night is what cancelled the queued orders.
+
+*Probe* = reproduced against the real code. *Reading* = deduced from the code, with no broker or infrastructure left to check against. The audit read the money path only; it did not re-examine the research program in §6.
+
+<p class="repo-refs">On GitHub: <a href="https://github.com/mizolutions/trinitrade#known-defects-post-closure-audit">known defects</a> — file and line for the ones visible in the public repo</p>
 
 ---
 

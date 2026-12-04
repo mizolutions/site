@@ -32,6 +32,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   disclosure decision) items.
 
 ### Changed
+- **Trinitrade case study corrected after a post-closure audit (EN + ES).**
+  Production ran plain PostgreSQL on RDS, not TimescaleDB: the migrations skip
+  the hypertable setup when the extension is missing. No order was ever filled
+  live, so the summary now says order submission against a live account. A new
+  §7 lists the eight latent defects the audit found in the money path, unfixed.
+  The same database correction lands in the topology diagram
+  (`a1-aws-topology.svg`, label edited in place), the home case-study teaser and
+  the featured-project line on `/misael`. Mirrors the corrected README of the
+  public `mizolutions/trinitrade` repo. RAID D-09; open follow-ups in S-24.
 - **Contact address → `ping@mizolutions.com`** (was `hello@`), in `src/consts.ts`
   + `.env.example`; CTA and footer updated across EN/ES. Mailbox to be provisioned
   via **Zoho Mail Free** + Route53 DNS (S-20).
