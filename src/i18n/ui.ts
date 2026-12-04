@@ -76,7 +76,7 @@ export const ui = {
     caseStudy: {
       kicker: 'Case study',
       title: 'Trinitrade — production-grade reliability on a $100 budget',
-      body: "A live algorithmic trading platform running entirely in the cloud on ECS Fargate and TimescaleDB, provisioned end-to-end as code with CDK. Trinitrade is not a get-rich product — it doesn't make money, and I can prove I was rigorous about that. It is a proving ground for the reliability engineering I bring to clients: immutable deploys, SLO-backed alerting, a tamper-evident audit chain, chaos drills, and ruthless cost discipline.",
+      body: "A live algorithmic trading platform running entirely in the cloud on ECS Fargate and PostgreSQL, provisioned end-to-end as code with CDK. Trinitrade is not a get-rich product — it doesn't make money, and I can prove I was rigorous about that. It is a proving ground for the reliability engineering I bring to clients: immutable deploys, SLO-backed alerting, a tamper-evident audit chain, chaos drills, and ruthless cost discipline.",
       metrics: [
         { value: '19', label: 'CloudFormation stacks — 100% IaC' },
         { value: '11', label: 'Grafana dashboards: infra · money path · SLOs' },
@@ -173,7 +173,7 @@ export const ui = {
     caseStudy: {
       kicker: 'Caso de estudio',
       title: 'Trinitrade — confiabilidad de grado producción con un presupuesto de $100',
-      body: 'Una plataforma de trading algorítmico en vivo que corre por completo en la nube sobre ECS Fargate y TimescaleDB, aprovisionada de extremo a extremo como código con CDK. Trinitrade no es un producto de enriquecimiento rápido — no gana dinero, y puedo demostrar que fui riguroso al respecto. Es un campo de pruebas para la ingeniería de confiabilidad que llevo a mis clientes: despliegues inmutables, alertas respaldadas por SLOs, una cadena de auditoría a prueba de manipulación, chaos drills y disciplina de costos sin concesiones.',
+      body: 'Una plataforma de trading algorítmico en vivo que corre por completo en la nube sobre ECS Fargate y PostgreSQL, aprovisionada de extremo a extremo como código con CDK. Trinitrade no es un producto de enriquecimiento rápido — no gana dinero, y puedo demostrar que fui riguroso al respecto. Es un campo de pruebas para la ingeniería de confiabilidad que llevo a mis clientes: despliegues inmutables, alertas respaldadas por SLOs, una cadena de auditoría a prueba de manipulación, chaos drills y disciplina de costos sin concesiones.',
       metrics: [
         { value: '19', label: 'stacks de CloudFormation — 100% IaC' },
         { value: '11', label: 'dashboards de Grafana: infra · ruta del dinero · SLOs' },
