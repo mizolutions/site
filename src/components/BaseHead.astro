@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../consts';
-import { ui, locales, localizeUrl, stripLocale, type Lang } from '../i18n/ui';
+import { ui, locales, defaultLang, localizeUrl, stripLocale, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -9,15 +9,23 @@ interface Props {
   jsonLd?: unknown;
   /** Optional per-page OG image (site-relative, e.g. /og/post-x.png). Defaults to the brand card. */
   image?: string;
+  /** Per-language paths of this page, for pages whose path differs between locales. */
+  alternates?: Partial<Record<Lang, string>>;
 }
 
-const { lang, title, description, jsonLd, image } = Astro.props;
+const { lang, title, description, jsonLd, image, alternates } = Astro.props;
 const t = ui[lang];
 const pageTitle = title ?? t.meta.title;
 const pageDesc = description ?? t.meta.description;
 const route = stripLocale(Astro.url.pathname);
 const canonical = SITE.url + localizeUrl(route, lang);
 const ogImage = SITE.url + (image ?? '/og/default.png');
+// A locale gets an hreflang entry only if the page exists in it.
+const hreflangs = locales.flatMap((loc) => {
+  const path = alternates ? alternates[loc] : localizeUrl(route, loc);
+  return path ? [{ loc, path }] : [];
+});
+const xDefault = hreflangs.find((a) => a.loc === defaultLang) ?? hreflangs.find((a) => a.loc === lang);
 ---
 
 <meta charset="utf-8" />
@@ -30,12 +38,8 @@ const ogImage = SITE.url + (image ?? '/og/default.png');
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0a0b0c" />
 
-{
-  locales.map((loc) => (
-    <link rel="alternate" hreflang={loc} href={SITE.url + localizeUrl(route, loc)} />
-  ))
-}
-<link rel="alternate" hreflang="x-default" href={SITE.url + localizeUrl(route, 'en')} />
+{hreflangs.map(({ loc, path }) => <link rel="alternate" hreflang={loc} href={SITE.url + path} />)}
+{xDefault && <link rel="alternate" hreflang="x-default" href={SITE.url + xDefault.path} />}
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.brand} />
