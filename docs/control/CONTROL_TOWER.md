@@ -17,7 +17,8 @@
 > ([#5](https://github.com/mizolutions/site/pull/5), RAID D-11): ningún post se había enviado por correo, así que
 > **A0 sale el lunes 2026-12-14, E1 el 2026-12-21 y C1 pasa al 2026-12-28**. Buttondown ignora los ítems con fecha
 > anterior a la conexión del feed, por lo que `/newsletter.xml` fecha ahora cada ítem el día de su envío
-> (`newsletterDate`) y queda vacío hasta ese lunes.
+> (`newsletterDate`) y queda vacío hasta ese lunes. (3) **Historial de `main` reescrito** con un push forzado
+> (RAID D-12): los clones anteriores quedan desfasados y hay que volver a clonar.
 >
 > **🟢 Sesión 2026-12-07 — sitio corregido tras el cierre de Trinitrade + newsletter listo para su primera prueba.**
 > Primera sesión desde julio. (1) **Caso de estudio corregido** ([#1](https://github.com/mizolutions/site/pull/1), RAID D-09):
@@ -203,7 +204,7 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 | Hecho | Valor |
 |---|---|
 | Repo | `mizolutions/site` (**público**, build-in-public), `main` al día con #1–#5 (2026-12-08) |
-| Local | `/home/dc-user/workspace/mizolutions-site` (sibling del trading-system, **fuera** del workspace VS Code) |
+| Local | `/home/dc-user/workspace/mizolutions-site` (sibling del trading-system, **fuera** del workspace VS Code) — ⚠️ un clon anterior al 2026-12-08 está desfasado: volver a clonar (D-12) |
 | Stack | Astro 5 estático, TypeScript, CSS tokens a mano, i18n EN/ES |
 | Hosting | Vercel (plan **Hobby** — ⚠️ uso comercial pide **Pro** por ToS) |
 | Dominio | `mizolutions.com` → `A 216.198.79.1` (Vercel), zona Route53 `Z062327723TCUEVA9TY8M` en cuenta PROD trading `520999258244` |

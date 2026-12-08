@@ -143,6 +143,10 @@ El sitio ya está LIVE; el trabajo es contenido + crecimiento + automatización,
 > verificar el sitio con `gh api repos/mizolutions/site/commits/<sha>/status` (Vercel=success) o desde otra red.
 > Push: commit como `Mizolutions`/`ping@mizolutions.com` (gh auth ya configurado).
 >
+> ⚠️ **Historial reescrito (2026-12-08, RAID D-12):** el historial de `main` se reescribió con un push forzado. Un
+> clon anterior a esa fecha está desfasado, incluido el de la ruta local indicada en §0: **volver a clonar antes de
+> trabajar**. No hacer `pull`, `merge` ni `push` desde un clon viejo, porque reintroduciría lo retirado.
+>
 > ⚠️ **Fechas en builds locales:** Vercel construye en UTC. En una máquina con otra zona horaria las fechas de los
 > posts salen un día antes; usar `TZ=UTC npm run build`.
 >
