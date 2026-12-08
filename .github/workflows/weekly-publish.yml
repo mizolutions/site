@@ -14,12 +14,18 @@ name: Weekly publish (rebuild site)
 
 on:
   schedule:
-    # Monday ~05:09 UTC. Deliberately EARLY: GitHub scheduled workflows drift
-    # heavily under load (observed 2026-06-29: a 13:00 job ran at 16:38, +3.6h).
-    # The newsletter (Buttondown RSS-to-email) sends Monday 13:00 UTC, so the
-    # rebuild must be safely done before then — an early slot gives a ~8h buffer
-    # even with large drift. Off-peak minute (:09) also reduces contention.
-    - cron: '9 5 * * 1'
+    # Monday 00:09 UTC, the earliest slot of the publish day. GitHub scheduled
+    # workflows drift heavily: with the previous 05:09 slot, ten runs (2026-07-06
+    # to 2026-09-07) started 3.1 h late on average and 6.4 h late at worst, at
+    # 11:31 UTC. The newsletter (Buttondown RSS-to-email) sends Monday 13:00 UTC,
+    # so 05:09 left 1.5 h in the worst case; with the same delay, 00:09 leaves
+    # 6.5 h. A post dated that Monday is already due at 00:00 UTC. Off-peak
+    # minute (:09) also reduces contention.
+    #
+    # GitHub disables scheduled workflows after 60 days without repository
+    # activity (it happened on 2026-09-07). Re-enable with:
+    #   gh workflow enable weekly-publish.yml
+    - cron: '9 0 * * 1'
   workflow_dispatch: {} # allow manual "publish now" from the Actions tab
 
 permissions:

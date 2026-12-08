@@ -39,6 +39,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   disclosure decision) items.
 
 ### Changed
+- **Weekly rebuild re-enabled and moved to Monday 00:09 UTC** (was 05:09).
+  GitHub had disabled the workflow on 2026-09-07 after 60 days without
+  repository activity. With the 05:09 slot, ten runs started 3.1 h late on
+  average and 6.4 h late at worst (11:31 UTC), 1.5 h before the 13:00 UTC
+  newsletter send; with the same delay the new slot leaves 6.5 h. Deploy hook
+  re-tested by hand on 2026-12-07: HTTP 201 and a completed Vercel build.
 - **Trinitrade case study corrected after a post-closure audit (EN + ES).**
   Production ran plain PostgreSQL on RDS, not TimescaleDB: the migrations skip
   the hypertable setup when the extension is missing. No order was ever filled
