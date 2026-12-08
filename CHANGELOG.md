@@ -77,6 +77,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as S-11. Fixed the README license section (was "Private").
 
 ### Fixed
+- **The two published posts corrected after a fact-check against the project
+  record (EN + ES).** _From storing logs to real observability_ now names the
+  metrics and SLOs the system really had, drops a slippage alert that never
+  existed, and says plainly that there was no distributed tracing. _I tried to
+  find a trading edge — and failed seven times_ corrects four details: only
+  two of the three defensive overlays reduced drawdown, the momentum GO was
+  thin and lasted about two and a half days, the stop-rule was fixed before
+  the fourth hypothesis, and the earnings-drift test used a price-jump proxy.
+  Neither post says the system is live any more. Findings in
+  [BLOG_PLAN §9](docs/control/BLOG_PLAN.md).
 - **Language switch and `hreflang` on blog posts.** Both pointed to
   `/<other-lang>/blog/<same-slug>`, a 404, because the EN and ES versions of a
   post have different slugs. A post page now passes its translation's own path
