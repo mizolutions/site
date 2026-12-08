@@ -42,7 +42,7 @@
 > al drift. (3) **Decisiones Fase 1 FIJADAS** (con el operador): newsletter **lunes 13:00 UTC** (8am ET), **custom
 > domain SÍ** (yo cableo DNS con valores de Buttondown), **borrador primero** → luego auto-send, Buttondown se
 > configura **desde cero**. **PENDIENTE (arranca próxima sesión):** el operador configura RSS-to-email en Buttondown
-> + inicia custom domain y me pasa los DNS → yo los aplico en Route53. Ver Top-3 #1. 1 commit (`d0e7635`).
+> + inicia custom domain y me pasa los DNS → yo los aplico en Route53. Ver Top-3 #1. 1 commit (`5eaad0e`).
 >
 > **🟢 Sesión 2026-06-25 — Fase 0 ACTIVADA + email entrante (S-20) + OG image (S-04); Buttondown aprobado al cierre.**
 > (A) El operador creó el Deploy Hook en Vercel + cargó el secret `VERCEL_DEPLOY_HOOK`; disparé `weekly-publish.yml`
@@ -70,7 +70,7 @@
 > **(c)** **GitHub Action `weekly-publish.yml`** — cron lunes 13:00 UTC → Vercel Deploy Hook (+ `workflow_dispatch`),
 > **no-opea** hasta que exista el secret `VERCEL_DEPLOY_HOOK`;
 > **(d)** campo frontmatter `socialEN` (hook para la Fase 2 social) + RSS discovery links en `<head>`.
-> E1 re-fechado a 2026-06-23 para seguir vivo bajo el gate. `astro check` 0/0/0, 2 commits (`feef6da`, `7147db4`),
+> E1 re-fechado a 2026-06-23 para seguir vivo bajo el gate. `astro check` 0/0/0, 2 commits (`06b6e2b`, `5eb4b24`),
 > Vercel `success`. **Decisiones de scope** (presupuesto ~$15-30/mo, email biling\u00fce en uno, social EN-only con
 > aprobación, copy pre-escrito) en [BLOG_PLAN §8](BLOG_PLAN.md). **⚙️ PENDIENTE OPERADOR (activa el cron):** crear
 > Deploy Hook en Vercel → cargar URL como secret `VERCEL_DEPLOY_HOOK` en GitHub. **Fase 1 (email)** bloqueada por
@@ -86,7 +86,7 @@
 > en prod, visibles en `npm run dev`). `docs/control/BLOG_PLAN.md`: las 33 filas marcadas "draft+visuals ✅ …
 > en review" (**0 filas en estado `idea`**). Framing honesto en todos (sin claims P&L/retorno, sin secretos,
 > candor sobre fallos; F4 = capstone "build & conclude honestly"). ~16 commits esta sesión
-> (`6b4b893`…→`c5cb727`), todos pusheados a `main`, Vercel `success` (drafts excluidos → cero cambio en la web
+> (`bb44399`…→`a18e590`), todos pusheados a `main`, Vercel `success` (drafts excluidos → cero cambio en la web
 > pública). **Pendiente:** review del operador de los 33 drafts + empezar a **publicar 1/semana** (flip
 > `draft:false` según orden de [BLOG_PLAN §5](BLOG_PLAN.md)).
 > Hitos de hoy: **(1)** caso de estudio **`/trinitrade` (EN+ES)** enriquecido — TOC, **8 diagramas de
@@ -113,11 +113,11 @@
 > Search Console:** dominio **verificado** vía TXT `google-site-verification=...` añadido a la zona Route53
 > `Z062327723TCUEVA9TY8M` (cuenta PROD, vía `dc-aws` change-batch base64); sitemap `sitemap-index.xml` enviado
 > (GSC procesando — el 503 al hacer fetch era un bloqueo de la red local, no del sitio; deploy
-> Vercel `6df0735` = success). **(5) Newsletter S-03:** endpoint Buttondown legacy `.email` (302-redirect que
+> Vercel `f48a7c4` = success). **(5) Newsletter S-03:** endpoint Buttondown legacy `.email` (302-redirect que
 > tira el POST) → `.com` + CSP `form-action` actualizada; cuenta `mizolutions` creada pero **en revisión** por
 > Buttondown (el form devuelve su página de error de cuenta-no-aprobada, no un fallo del sitio). Expectativa SEO
 > honesta fijada: rankeable marca/long-tail (misael tenorio, mizolutions, trinitrade), NO términos head genéricos.
-> ~13 commits (`255eac5`→`87f4b72`). **(6) Blog:** arrancado el programa de contenido — [BLOG_PLAN.md](BLOG_PLAN.md)
+> ~13 commits (`255eac5`→`bddfd46`). **(6) Blog:** arrancado el programa de contenido — [BLOG_PLAN.md](BLOG_PLAN.md)
 > con **33 candidatos** deep-dive bilingües minados de Trinitrade (6 clusters, cadencia semanal, mecánica
 > `draft:true`) + **E1 drafteado** ("no trading edge in 7 strategies", EN+ES, pendiente review del operador).
 >
@@ -223,7 +223,7 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 |---|---|---|
 | 2026-12-08 | **A0 y E1 corregidos** contra el código y los ADR del proyecto (#4) + **newsletter desde el primer post**: A0 el 12-14, E1 el 12-21, C1 el 12-28 (#5, D-11) | #4–#5 |
 | 2026-12-07 | **Caso de estudio corregido** tras la auditoría post-cierre (#1) + **cambio de idioma y `hreflang` de los posts** (#3) + **C1 encolado para 2026-12-14** con revisión previa (#2, [BLOG_PLAN §9](BLOG_PLAN.md)) + **cron reactivado y movido a lunes 00:09 UTC** | #1–#3 |
-| 2026-06-23 | **Portfolio Trinitrade** (`/trinitrade` TOC + 8 diagramas SVG + repo links) + **CV `/misael` EN+ES** (Speaking + Download PDF) + **SEO JSON-LD** + **Search Console verificado** + newsletter endpoint fix (S-03 en revisión) + **plan de blog (BLOG_PLAN, 33 candidatos)** + **draft E1** | `87f4b72` |
+| 2026-06-23 | **Portfolio Trinitrade** (`/trinitrade` TOC + 8 diagramas SVG + repo links) + **CV `/misael` EN+ES** (Speaking + Download PDF) + **SEO JSON-LD** + **Search Console verificado** + newsletter endpoint fix (S-03 en revisión) + **plan de blog (BLOG_PLAN, 33 candidatos)** + **draft E1** | `bddfd46` |
 | 2026-06-16 | Bootstrap: landing Astro 5 live + DNS Route53→Vercel + torre de control | `931bd55` |
 | 2026-06-16 | Repo → público; backlog completo (S-01..S-19) poblado en RAID + ROADMAP | `fe6925e` |
 | 2026-06-16 | S-07 higiene repo (description/topics/homepage) + S-01 1er post publicado (EN+ES) | `c8e28c6`+ |
