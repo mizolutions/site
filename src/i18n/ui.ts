@@ -39,7 +39,7 @@ export const ui = {
     meta: {
       title: 'Mizolutions — Reliability engineering for critical cloud systems',
       description:
-        'Senior SRE consultancy: fault-tolerant cloud architecture, observability, and Infrastructure as Code. Proven on Trinitrade, a live algorithmic trading platform built to institutional standards.',
+        'Senior SRE consultancy: fault-tolerant cloud architecture, observability, and Infrastructure as Code. Proven on Trinitrade, an algorithmic trading platform built to institutional standards.',
     },
     nav: {
       services: 'Services',
@@ -52,7 +52,7 @@ export const ui = {
       kicker: 'Reliability engineering · Cloud · SRE',
       title: "Reliability engineering for systems that can't afford to fail.",
       subtitle:
-        'Mizolutions is the engineering practice of a senior SRE designing fault-tolerant, observable, cost-disciplined cloud infrastructure — proven on Trinitrade, a live algorithmic trading platform built to institutional standards.',
+        'Mizolutions is the engineering practice of a senior SRE designing fault-tolerant, observable, cost-disciplined cloud infrastructure — proven on Trinitrade, an algorithmic trading platform built to institutional standards.',
       ctaPrimary: 'Book a reliability review',
       ctaSecondary: 'Read the Trinitrade case study',
     },
@@ -76,7 +76,7 @@ export const ui = {
     caseStudy: {
       kicker: 'Case study',
       title: 'Trinitrade — production-grade reliability on a $100 budget',
-      body: "A live algorithmic trading platform running entirely in the cloud on ECS Fargate and TimescaleDB, provisioned end-to-end as code with CDK. Trinitrade is not a get-rich product — it doesn't make money, and I can prove I was rigorous about that. It is a proving ground for the reliability engineering I bring to clients: immutable deploys, SLO-backed alerting, a tamper-evident audit chain, chaos drills, and ruthless cost discipline.",
+      body: "An algorithmic trading platform that ran entirely in the cloud on ECS Fargate and PostgreSQL, provisioned end-to-end as code with CDK. Trinitrade is not a get-rich product — it doesn't make money, and I can prove I was rigorous about that. It is a proving ground for the reliability engineering I bring to clients: immutable deploys, SLO-backed alerting, a tamper-evident audit chain, chaos drills, and ruthless cost discipline.",
       metrics: [
         { value: '19', label: 'CloudFormation stacks — 100% IaC' },
         { value: '11', label: 'Grafana dashboards: infra · money path · SLOs' },
@@ -136,7 +136,7 @@ export const ui = {
     meta: {
       title: 'Mizolutions — Ingeniería de confiabilidad para sistemas cloud críticos',
       description:
-        'Consultoría SRE senior: arquitectura cloud tolerante a fallos, observabilidad e Infraestructura como Código. Probada en Trinitrade, una plataforma de trading algorítmico en vivo con estándares institucionales.',
+        'Consultoría SRE senior: arquitectura cloud tolerante a fallos, observabilidad e Infraestructura como Código. Probada en Trinitrade, una plataforma de trading algorítmico con estándares institucionales.',
     },
     nav: {
       services: 'Servicios',
@@ -149,7 +149,7 @@ export const ui = {
       kicker: 'Ingeniería de confiabilidad · Cloud · SRE',
       title: 'Ingeniería de confiabilidad para sistemas que no se pueden permitir fallar.',
       subtitle:
-        'Mizolutions es la práctica de ingeniería de un SRE senior que diseña infraestructura cloud tolerante a fallos, observable y con disciplina de costos — probada en Trinitrade, una plataforma de trading algorítmico en vivo construida con estándares institucionales.',
+        'Mizolutions es la práctica de ingeniería de un SRE senior que diseña infraestructura cloud tolerante a fallos, observable y con disciplina de costos — probada en Trinitrade, una plataforma de trading algorítmico construida con estándares institucionales.',
       ctaPrimary: 'Agenda una revisión de confiabilidad',
       ctaSecondary: 'Lee el caso de estudio de Trinitrade',
     },
@@ -173,7 +173,7 @@ export const ui = {
     caseStudy: {
       kicker: 'Caso de estudio',
       title: 'Trinitrade — confiabilidad de grado producción con un presupuesto de $100',
-      body: 'Una plataforma de trading algorítmico en vivo que corre por completo en la nube sobre ECS Fargate y TimescaleDB, aprovisionada de extremo a extremo como código con CDK. Trinitrade no es un producto de enriquecimiento rápido — no gana dinero, y puedo demostrar que fui riguroso al respecto. Es un campo de pruebas para la ingeniería de confiabilidad que llevo a mis clientes: despliegues inmutables, alertas respaldadas por SLOs, una cadena de auditoría a prueba de manipulación, chaos drills y disciplina de costos sin concesiones.',
+      body: 'Una plataforma de trading algorítmico que corrió por completo en la nube sobre ECS Fargate y PostgreSQL, aprovisionada de extremo a extremo como código con CDK. Trinitrade no es un producto de enriquecimiento rápido — no gana dinero, y puedo demostrar que fui riguroso al respecto. Es un campo de pruebas para la ingeniería de confiabilidad que llevo a mis clientes: despliegues inmutables, alertas respaldadas por SLOs, una cadena de auditoría a prueba de manipulación, chaos drills y disciplina de costos sin concesiones.',
       metrics: [
         { value: '19', label: 'stacks de CloudFormation — 100% IaC' },
         { value: '11', label: 'dashboards de Grafana: infra · ruta del dinero · SLOs' },

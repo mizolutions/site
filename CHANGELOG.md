@@ -39,6 +39,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   disclosure decision) items.
 
 ### Changed
+- **Trinitrade case study corrected after a post-closure audit (EN + ES).**
+  Production ran plain PostgreSQL on RDS, not TimescaleDB: the migrations skip
+  the hypertable setup when the extension is missing. No order was ever filled
+  live, so the summary now says order submission against a live account. A new
+  §7 lists the eight latent defects the audit found in the money path, unfixed.
+  The same database correction lands in the topology diagram
+  (`a1-aws-topology.svg`, label edited in place), the home case-study teaser and
+  the featured-project line on `/misael`. Mirrors the corrected README of the
+  public `mizolutions/trinitrade` repo. Three copy adjustments go with it: the
+  case-study lead no longer says "correct", the hero stack chip reads
+  PostgreSQL, and the home copy (meta description, hero, teaser) no longer
+  calls the platform "live". RAID D-09; open follow-ups in S-24.
 - **Contact address → `ping@mizolutions.com`** (was `hello@`), in `src/consts.ts`
   + `.env.example`; CTA and footer updated across EN/ES. Mailbox to be provisioned
   via **Zoho Mail Free** + Route53 DNS (S-20).
@@ -57,6 +69,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Recorded as RAID D-06; the now-public control docs reference the AWS account-id
   and Route53 zone-id (RAID R-07) — a conscious accept/redact decision is tracked
   as S-11. Fixed the README license section (was "Private").
+
+### Fixed
+- **Language switch and `hreflang` on blog posts.** Both pointed to
+  `/<other-lang>/blog/<same-slug>`, a 404, because the EN and ES versions of a
+  post have different slugs. A post page now passes its translation's own path
+  (the two versions are paired by `pubDate`, as `/newsletter.xml` already does).
+  A post with no published translation gets no `hreflang` for that language and
+  its switch goes to that language's home.
 
 ## [0.1.0] — 2026-06-16
 

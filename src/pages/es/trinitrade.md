@@ -5,15 +5,15 @@ kicker: Caso de estudio
 title: Trinitrade — operar un sistema de trading en vivo como un problema de confiabilidad
 description: >-
   Una plataforma de trading algorítmico de grado producción que diseñé, construí
-  y operé de extremo a extremo como operador único — correcta, observable,
-  auditable y barata de operar. El titular no es la ganancia; es la disciplina
+  y operé de extremo a extremo como operador único — observable, auditable y
+  barata de operar. El titular no es la ganancia; es la disciplina
   de ingeniería, incluyendo demostrar que no había edge y parar con honestidad.
 backLabel: ← Inicio
 ---
 
 **Rol:** único arquitecto, constructor y operador (SRE / DevOps / research cuantitativo).
 
-**Stack:** AWS · ECS Fargate · RDS/TimescaleDB · CDK (IaC) · GitHub Actions + OIDC + CodeBuild · Grafana · CloudWatch · Alpaca API · Python 3.12 / FastAPI.
+**Stack:** AWS · ECS Fargate · RDS PostgreSQL · CDK (IaC) · GitHub Actions + OIDC + CodeBuild · Grafana · CloudWatch · Alpaca API · Python 3.12 / FastAPI.
 
 <p>
   <a href="https://github.com/mizolutions/trinitrade">Código en GitHub →</a>
@@ -29,12 +29,13 @@ backLabel: ← Inicio
 4. [Observabilidad y SRE (la ruta del dinero)](#4-observabilidad-monitoreo-y-sre)
 5. [Evolución y resiliencia](#5-evolución-y-resiliencia-incidentes-reales-arreglos-reales)
 6. [El resultado honesto: sin edge](#6-la-parte-que-la-mayoría-de-portfolios-esconde-demostré-que-no-había-edge--y-paré)
+7. [Auditoría post-cierre: defectos conocidos](#7-auditoría-post-cierre-lo-que-ni-los-tests-ni-la-operación-en-vivo-mostraron)
 
 </nav>
 
 ## 1. Resumen ejecutivo
 
-**Trinitrade es una plataforma de trading algorítmico de grado producción que diseñé, construí y operé de extremo a extremo** — desde la ingesta de datos de mercado hasta la ejecución de órdenes en vivo con capital real — como operador único.
+**Trinitrade es una plataforma de trading algorítmico de grado producción que diseñé, construí y operé de extremo a extremo** — desde la ingesta de datos de mercado hasta el envío de órdenes contra una cuenta de bróker real, con capital real — como operador único.
 
 Lo interesante **no** es que gane dinero (no lo hace, y puedo demostrar que fui riguroso al respecto — ver §6). Lo interesante es que es un **problema de confiabilidad real, resuelto como lo haría un SRE senior**: un sistema financiero que debe ser **correcto, observable, auditable y barato de operar**, manejado de forma segura por una sola persona, con cada decisión registrada en un Architecture Decision Record (ADR).
 
@@ -49,8 +50,8 @@ Lo interesante **no** es que gane dinero (no lo hace, y puedo demostrar que fui 
 Todo es **Infraestructura como Código** (AWS CDK, Python) — **19 stacks de CloudFormation**, cero click-ops. La plataforma entera se puede destruir y recrear desde el repositorio.
 
 <figure>
-  <img src="/trinitrade/diagrams/a1-aws-topology.svg" alt="Diagrama de topología AWS: clientes a Route53 a Application Load Balancer a tarea ECS Fargate a RDS TimescaleDB, con CloudWatch, Grafana, un scheduler de apagado automático en EventBridge y una ruta de despliegue GitHub OIDC a CodeBuild" loading="lazy" />
-  <figcaption>Topología AWS — una sola cuenta, 100% IaC. Route53 → ALB → Fargate → TimescaleDB, con el scheduler de apagado automático y la ruta CI/CD sin llaves anotados.</figcaption>
+  <img src="/trinitrade/diagrams/a1-aws-topology.svg" alt="Diagrama de topología AWS: clientes a Route53 a Application Load Balancer a tarea ECS Fargate a RDS PostgreSQL, con CloudWatch, Grafana, un scheduler de apagado automático en EventBridge y una ruta de despliegue GitHub OIDC a CodeBuild" loading="lazy" />
+  <figcaption>Topología AWS — una sola cuenta, 100% IaC. Route53 → ALB → Fargate → RDS PostgreSQL, con el scheduler de apagado automático y la ruta CI/CD sin llaves anotados.</figcaption>
 </figure>
 
 | Decisión | Qué elegí | Por qué |
@@ -80,13 +81,14 @@ Todo es **Infraestructura como Código** (AWS CDK, Python) — **19 stacks de Cl
 
 ## 3. Pipeline de datos y almacenamiento
 
-Los datos de mercado son series temporales por naturaleza, así que el almacén es **TimescaleDB** (una extensión de PostgreSQL) sobre RDS.
+Los datos de mercado son series temporales por naturaleza, así que el esquema se diseñó para **TimescaleDB** (una extensión de PostgreSQL). **Producción no la usó.** RDS no incluye la extensión, así que las migraciones lo comprueban y se saltan las hypertables, los agregados continuos y la compresión cuando falta. Producción corrió sobre tablas de PostgreSQL plano en RDS; TimescaleDB solo se usó en desarrollo local y en CI.
 
-**Por qué TimescaleDB frente a las alternativas:**
+**Por qué el diseño apuntaba a TimescaleDB:**
 
 - vs **DynamoDB**: necesito *consultas por rango de tiempo* + agregaciones (barras OHLCV, ventanas móviles) — eso es territorio relacional/SQL, no clave-valor.
-- vs **RDS Postgres plano**: las **hypertables** de TimescaleDB auto-particionan por tiempo y dan agregados continuos, así las barras diarias/intradía siguen rápidas a medida que crece el dataset, sin sharding manual.
-- Los datasets de research llegaron a **~2.600 barras diarias por nombre sobre un panel survivorship-free de 736 nombres del S&P 500 (2016–2026)** — suficiente para que un scan ingenuo doliera; las hypertables lo mantuvieron aburrido (que es el objetivo).
+- vs **Postgres plano**: las **hypertables** de TimescaleDB auto-particionan por tiempo y dan agregados continuos, así las barras diarias/intradía seguirían rápidas a medida que crece el dataset, sin sharding manual.
+
+**Por qué PostgreSQL plano bastó en la práctica:** producción guardaba barras de unos pocos símbolos. Los datasets de research eran mayores — **~2.600 barras diarias por nombre sobre un panel survivorship-free de 736 nombres del S&P 500 (2016–2026)** — pero nunca pasaron por la base de datos: vivían en archivos CSV leídos con pandas.
 
 La ruta de ingesta tiene una **guardia de integridad** (p. ej. marca cualquier retorno de un día < −50% como probable artefacto de split/spin-off) — porque en finanzas, *los datos malos producen en silencio resultados seguros-pero-equivocados*.
 
@@ -182,6 +184,35 @@ Corrí un **programa de research pre-registrado y consciente de las comparacione
 **El resultado: las 7 familias fueron NO-GO** frente a simplemente mantener el mercado (SPY pasivo). Una parecía prometedora — una señal de drift post-earnings con altísima significancia estadística (*t* ≈ 5.7) — hasta que un **test de control de $0** mostró que el "edge" era solo beta de mercado disfrazado, no alpha cosechable. Así que **concluí el programa con una decisión capstone y paré**, en vez de sobreajustar un perdedor hasta una falsa victoria.
 
 > Por qué esto importa para un rol SRE/Lead: la misma disciplina que me impide hacer p-hacking en un backtest es la que me impide desplegar un cambio "probablemente está bien" a producción. **Medir con honestidad y parar según la evidencia es la habilidad senior.** Un negativo limpio y bien documentado es un *éxito* de método.
+
+## 7. Auditoría post-cierre: lo que ni los tests ni la operación en vivo mostraron
+
+Cinco meses después de cerrar el proyecto releí la ruta del dinero de extremo a extremo (señal → riesgo → orden → fill → salida). El código pasa sus gates (lint, ratchet de tipos, 1.672 tests). Aun así, la lectura encontró **ocho defectos latentes**. Están documentados y **sin corregir**: el sistema está retirado y no volverá a ejecutarse.
+
+**Por qué no apareció nada en vivo.** En 14 jornadas en vivo el bróker no aceptó ninguna orden. La única señal orgánica produjo una orden por debajo del mínimo de $1 del bróker, que la rechazó. Ninguna orden llegó a ejecutarse en vivo; solo hubo fills en paper trading. Casi todos los defectos viven después del punto «orden aceptada».
+
+| # | Defecto | Evidencia |
+|---|---|---|
+| D1 | El apagado nocturno automático detenía la app, y al apagarse la app cancelaba todas las órdenes abiertas. Las estrategias disparaban tras el cierre, así que sus órdenes de día esperaban a la apertura siguiente y no sobrevivían a la noche. | Lectura |
+| D2 | Backtest y vivo ejecutaban implementaciones distintas de cada estrategia (regla de entrada, filtros, salidas, tamaño y momento del fill). | Lectura |
+| D3 | La estrategia SMA evaluaba sin refrescar sus barras. | Sonda |
+| D4 | Las posiciones fraccionarias no tenían stop en el bróker. | Lectura |
+| D5 | El slippage de cada fill nunca se guardaba (una mutación in situ de un JSONB que el ORM no detecta). | Sonda |
+| D6 | Las barras realtime de 1 minuto se habrían guardado como diarias. | Lectura |
+| D7 | El estado de riesgo vivía en memoria y se perdía en el reinicio diario, así que el límite de drawdown solo medía caídas dentro de una jornada. | Lectura |
+| D8 | El trailing stop en proceso nunca se armaba. | Sonda |
+
+D4 y D8 se combinan: con el poco capital desplegado, toda posición habría sido fraccionaria, sin stop-loss ni en el bróker ni en el proceso.
+
+Tres lecciones, en la línea de §5:
+
+- **Una operación en vivo tranquila dice poco de una ruta que nunca se ejecutó.** En vivo se ejercitaron los despliegues, los horarios, las alarmas y el coste, y la ruta de trading solo hasta el envío de la orden.
+- **Los tests pueden codificar el bug.** Los tests del trailing stop sembraban el estado que el código no inicializaba, y el test del slippage usaba la única entrada que funciona. Tests en verde ejecutaban las dos líneas defectuosas.
+- **Una palanca de coste puede tener un efecto secundario que nadie probó.** Escalar a cero cada noche es lo que cancelaba las órdenes en cola.
+
+*Sonda* = reproducido contra el código real. *Lectura* = deducido del código, sin bróker ni infraestructura contra los que contrastarlo. La auditoría leyó solo la ruta del dinero; no revisó el programa de research de §6.
+
+<p class="repo-refs">En GitHub: <a href="https://github.com/mizolutions/trinitrade#known-defects-post-closure-audit">defectos conocidos</a> — archivo y línea de los que son visibles en el repo público</p>
 
 ---
 
