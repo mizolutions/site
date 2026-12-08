@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: read
+  actions: write # only for the keepalive step below
 
 concurrency:
   group: weekly-publish
@@ -56,3 +57,14 @@ jobs:
             exit 1
           fi
           echo "Rebuild triggered. Vercel emails on a failed build; this step only confirms the hook fired."
+
+      # GitHub disables scheduled workflows in public repos after 60 days
+      # without repo activity. It happened here: last push 2026-07-03 → cron
+      # disabled after the 2026-09-07 run → 11 Mondays silently skipped. Posts
+      # are queued in advance, so long commit-free stretches are the normal
+      # case; re-enabling the workflow through the API resets that timer.
+      - name: Keep the schedule alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/weekly-publish.yml/enable"
