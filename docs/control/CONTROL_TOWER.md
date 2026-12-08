@@ -18,7 +18,10 @@
 > **A0 sale el lunes 2026-12-14, E1 el 2026-12-21 y C1 pasa al 2026-12-28**. Buttondown ignora los ítems con fecha
 > anterior a la conexión del feed, por lo que `/newsletter.xml` fecha ahora cada ítem el día de su envío
 > (`newsletterDate`) y queda vacío hasta ese lunes. (3) **Historial de `main` reescrito** con un push forzado
-> (RAID D-12): los clones anteriores quedan desfasados y hay que volver a clonar.
+> (RAID D-12): los clones anteriores quedan desfasados y hay que volver a clonar. (4) **Recuperado el trabajo del
+> 2026-11-24** ([#6](https://github.com/mizolutions/site/pull/6), RAID D-13), que solo existía sin confirmar en una copia local: guard de enlaces a posts
+> aún no publicados, keepalive del cron y calendario de la cola en lunes consecutivos (2027-01-04 → 2027-08-02,
+> solo C1 armado).
 >
 > **🟢 Sesión 2026-12-07 — sitio corregido tras el cierre de Trinitrade + newsletter listo para su primera prueba.**
 > Primera sesión desde julio. (1) **Caso de estudio corregido** ([#1](https://github.com/mizolutions/site/pull/1), RAID D-09):
@@ -153,7 +156,7 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 | # | Dominio | Estado | KPI primario | Valor actual | Owner |
 |---|---|---|---|---|---|
 | 1 | **Site / Deploy** | 🟢 | build verde · deploy Ready | Vercel **Ready** (último deploy 2026-12-07, tras #1, #2 y #3), Astro 5 estático, `npm run build` verde (13 páginas + 3 feeds RSS + sitemap), `astro check` 0/0/0 | tú |
-| 2 | **Content / Blog** | 🟡 | posts live · cola · automatización | **2 posts LIVE** (A0 + E1, **corregidos el 2026-12-08**) + **C1 encolado para 2026-12-28** + 31 drafts. **Newsletter: A0 el 2026-12-14, E1 el 2026-12-21, C1 el 2026-12-28** (D-11). 🟡 porque el resto de la cola necesita una **revisión previa a publicación**, empezando por A1 y B1: ver [BLOG_PLAN §9](BLOG_PLAN.md) y S-25. Automatización Fase 0: gate por fecha+draft, **3 feeds RSS** (`/rss.xml`, `/es/rss.xml`, `/newsletter.xml` bilingüe), cron **lunes 00:09 UTC** → Vercel Deploy Hook (**reactivado 2026-12-07**, hook probado HTTP 201; GitHub lo desactiva tras 60 días sin actividad en el repo). Mecánica de publicar: `draft:false` + `pubDate` de lunes futuro. Ver [BLOG_PLAN §8](BLOG_PLAN.md). **email recibe ✅** (S-20, ImprovMX → Gmail). 404 solo EN (S-06) | tú |
+| 2 | **Content / Blog** | 🟡 | posts live · cola · automatización | **2 posts LIVE** (A0 + E1, **corregidos el 2026-12-08**) + **C1 encolado para 2026-12-28** + 31 drafts. **Newsletter: A0 el 2026-12-14, E1 el 2026-12-21, C1 el 2026-12-28** (D-11). 🟡 porque el resto de la cola necesita una **revisión previa a publicación**, empezando por A1 y B1: ver [BLOG_PLAN §9](BLOG_PLAN.md) y S-25. Automatización Fase 0: gate por fecha+draft, **3 feeds RSS** (`/rss.xml`, `/es/rss.xml`, `/newsletter.xml` bilingüe), cron **lunes 00:09 UTC** → Vercel Deploy Hook (**reactivado 2026-12-07**, hook probado HTTP 201; GitHub lo desactiva tras 60 días sin actividad en el repo, y desde el 2026-12-08 un paso keepalive lo re-habilita en cada corrida). Los enlaces a posts aún no publicados se muestran como texto hasta que el destino sale. Mecánica de publicar: `draft:false` + `pubDate` de lunes futuro. Ver [BLOG_PLAN §8](BLOG_PLAN.md). **email recibe ✅** (S-20, ImprovMX → Gmail). 404 solo EN (S-06) | tú |
 | 3 | **Infra / DNS / SSL** | 🟢 | dominio Valid · SSL · email · zona aislada | `mizolutions.com` **Valid**, `A→216.198.79.1` (Route53 `Z062327723TCUEVA9TY8M`), SSL auto. TXT `google-site-verification` (Search Console). **NUEVO 2026-06-25:** **email entrante ✅** — MX ImprovMX (`mx1`/`mx2`) + SPF, `ping@`→Gmail (S-20). `www` pendiente (S-09); Hobby→Pro a decidir (S-08) | tú |
 | 4 | **SEO / Analytics / Growth** | 🟡 | sitemap · meta · structured data · analytics | SEO base OK (canonical+hreflang+OG+sitemap+robots). **NUEVO 2026-06-23:** **JSON-LD** (Person/Organization/WebSite/TechArticle) + **Google Search Console verificado** + sitemap enviado (**procesando**, retomar mañana). **Pendiente:** **OG image ✅** (S-04, tarjeta de marca 1200×630), Analytics OFF (S-05), **newsletter (S-03): RSS-to-email configurado por el operador (2026-12-07); primera prueba el lunes 2026-12-14 (ver Top-3 #1)**. `hreflang` de los posts corregido 2026-12-07 (#3) | tú |
 | 5 | **Security / Deps** | 🟢 | headers · npm audit | CSP+HSTS+headers vía `vercel.json`. `npm audit`: 3 highs **aceptados** (no aplican a build estático). **Repo público** → account-id/zone-id en docs (R-07, decisión S-11) | tú |
@@ -203,14 +206,14 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 
 | Hecho | Valor |
 |---|---|
-| Repo | `mizolutions/site` (**público**, build-in-public), `main` al día con #1–#5 (2026-12-08) |
+| Repo | `mizolutions/site` (**público**, build-in-public), `main` al día con #1–#6 (2026-12-08) |
 | Local | `/home/dc-user/workspace/mizolutions-site` (sibling del trading-system, **fuera** del workspace VS Code) — ⚠️ un clon anterior al 2026-12-08 está desfasado: volver a clonar (D-12) |
 | Stack | Astro 5 estático, TypeScript, CSS tokens a mano, i18n EN/ES |
 | Hosting | Vercel (plan **Hobby** — ⚠️ uso comercial pide **Pro** por ToS) |
 | Dominio | `mizolutions.com` → `A 216.198.79.1` (Vercel), zona Route53 `Z062327723TCUEVA9TY8M` en cuenta PROD trading `520999258244` |
 | Dominio técnico | `miz0.com` = backend/dashboards (Route53/CDK del trading-system) — **NO se toca desde aquí** |
 | Páginas | home, blog (**2 posts live: A0 + E1**, **C1 encolado para 2026-12-28**, 31 drafts EN+ES), **`/misael` (CV)**, **`/trinitrade` (caso de estudio)** — todas EN+ES (13 páginas en build prod, 15 cuando salga C1; los drafts/futuros NO entran) |
-| Feeds / automatización | `/rss.xml` (EN), `/es/rss.xml` (ES), `/newsletter.xml` (bilingüe, para Buttondown). Gate por `draft`+`pubDate` en `src/utils/posts.ts`. `/newsletter.xml` fecha cada ítem el día de su envío (`newsletterDate` para posts que ya estaban publicados). Cron **lunes 00:09 UTC** en `.github/workflows/weekly-publish.yml` (**ACTIVO** ✅ — reactivado 2026-12-07, secret `VERCEL_DEPLOY_HOOK` probado HTTP 201; GitHub lo desactiva tras 60 días sin actividad: `gh workflow enable weekly-publish.yml`). Diseño en [BLOG_PLAN §8](BLOG_PLAN.md) |
+| Feeds / automatización | `/rss.xml` (EN), `/es/rss.xml` (ES), `/newsletter.xml` (bilingüe, para Buttondown). Gate por `draft`+`pubDate` en `src/utils/posts.ts`. `/newsletter.xml` fecha cada ítem el día de su envío (`newsletterDate` para posts que ya estaban publicados). Cron **lunes 00:09 UTC** en `.github/workflows/weekly-publish.yml` (**ACTIVO** ✅ — reactivado 2026-12-07, secret `VERCEL_DEPLOY_HOOK` probado HTTP 201; GitHub lo desactiva tras 60 días sin actividad; un paso keepalive lo re-habilita en cada corrida, y a mano es `gh workflow enable weekly-publish.yml`). Guard de enlaces a posts no publicados en `src/utils/rehype-unpublished-links.mjs`. Diseño en [BLOG_PLAN §8](BLOG_PLAN.md) |
 | SEO | robots + sitemap + canonical + hreflang + OG + **JSON-LD** (Person/Org/WebSite/TechArticle); Google Search Console verificado (TXT) |
 | Build | `npm run build` (+ sitemap), `npm run dev` (preview), `npx astro check` (tipos) |
 | Deploy | push a `main` → deploy de producción automático en Vercel |
@@ -221,7 +224,7 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 
 | Fecha | Resumen | `main` |
 |---|---|---|
-| 2026-12-08 | **A0 y E1 corregidos** contra el código y los ADR del proyecto (#4) + **newsletter desde el primer post**: A0 el 12-14, E1 el 12-21, C1 el 12-28 (#5, D-11) | #4–#5 |
+| 2026-12-08 | **A0 y E1 corregidos** contra el código y los ADR del proyecto (#4) + **newsletter desde el primer post**: A0 el 12-14, E1 el 12-21, C1 el 12-28 (#5, D-11) + historial reescrito (D-12) + guard de enlaces, keepalive y calendario de la cola recuperados (#6, D-13) | #4–#6 |
 | 2026-12-07 | **Caso de estudio corregido** tras la auditoría post-cierre (#1) + **cambio de idioma y `hreflang` de los posts** (#3) + **C1 encolado para 2026-12-14** con revisión previa (#2, [BLOG_PLAN §9](BLOG_PLAN.md)) + **cron reactivado y movido a lunes 00:09 UTC** | #1–#3 |
 | 2026-06-23 | **Portfolio Trinitrade** (`/trinitrade` TOC + 8 diagramas SVG + repo links) + **CV `/misael` EN+ES** (Speaking + Download PDF) + **SEO JSON-LD** + **Search Console verificado** + newsletter endpoint fix (S-03 en revisión) + **plan de blog (BLOG_PLAN, 33 candidatos)** + **draft E1** | `bddfd46` |
 | 2026-06-16 | Bootstrap: landing Astro 5 live + DNS Route53→Vercel + torre de control | `931bd55` |

@@ -116,6 +116,9 @@
 > (both stay live with their June dates). The queue then resumes at week 2: **C1 on Monday 2026-12-28**, and one
 > slot per Monday in this order (wk 3 = 2027-01-04, wk 4 = 01-11, wk 5 = 01-18, …). A post takes its slot only
 > after the pre-publication review in §9.
+>
+> **Schedule (re-dated 2026-12-08).** Wk 2 (C1) = Monday **2026-12-28**, then +7 days per row → Wk 33 (F4) =
+> **2027-08-02**. The frontmatter `pubDate`s already carry these dates; only C1 is armed (`draft: false`).
 
 | Wk | ID | Title | Cluster |
 |---|---|---|---|
@@ -187,7 +190,8 @@ A post that was already live before the newsletter existed is emailed on its
 **Phase 0 — foundation (DONE).**
 - `src/utils/posts.ts` — `isPublished()` / `getPublishedPosts()` (draft + date gate; dev shows everything).
 - Feeds: `/rss.xml` (EN), `/es/rss.xml` (ES), `/newsletter.xml` (bilingual, pairs EN+ES by `pubDate`; an item is dated, and appears, on the day its post is emailed).
-- `.github/workflows/weekly-publish.yml` — Monday 00:09 UTC cron → Vercel Deploy Hook (`workflow_dispatch` for manual). Early on purpose: scheduled runs start hours late. GitHub disables it after 60 days without repository activity; re-enable with `gh workflow enable weekly-publish.yml`.
+- `.github/workflows/weekly-publish.yml` — Monday 00:09 UTC cron → Vercel Deploy Hook (`workflow_dispatch` for manual). Early on purpose: scheduled runs start hours late. GitHub disables it after 60 days without repository activity; a keepalive step re-enables it on every run (by hand: `gh workflow enable weekly-publish.yml`).
+- `src/utils/rehype-unpublished-links.mjs` — in production builds, a link to a post that is not live yet is unwrapped to plain text; it comes back on the first rebuild after the target goes live.
 - `socialEN` frontmatter field — optional pre-written hook for the social leg.
 
 **Phase 1 — newsletter (first run: Monday 2026-12-14).** Buttondown
@@ -223,8 +227,9 @@ goes out (brand rule: IA propone, humano dispone).
    records and against the public known-defects list. A post must not say a mechanism worked if the audit found
    it never ran.
 2. **Status.** Nothing implies the system is still running. The footer uses the concluded wording (as in F4 and C1).
-3. **Links.** Every `/blog/...` link points to a post that is already live. `npm run dev` does not catch this,
-   because it serves drafts.
+3. **Links.** A link to a post that is not live yet is unwrapped to plain text in production builds, and comes
+   back when the target goes live. Check that the sentence still reads well without the link. `npm run dev`
+   shows every link, because it serves drafts.
 4. **Brand rules (§2).** No P&L, no account IDs or ARNs.
 5. **Build.** `astro check` 0/0/0 and a production build with `TZ=UTC` (Vercel builds in UTC; a local build in
    another timezone prints post dates one day early).
@@ -234,11 +239,11 @@ goes out (brand rule: IA propone, humano dispone).
 | Post | Finding | State |
 |---|---|---|
 | C1 (wk 2) | Said "for days" (it was most of one day), "trading on the paper account" (no order was placed there) and "delete the out-of-band path entirely" (the emergency scripts were kept); linked to unpublished E2; footer and intro said the system is live | fixed, queued |
-| A1 (wk 3) | Links to A2 (wk 8) | open |
+| A1 (wk 3) | Links to A2 (wk 8), covered by the link guard. Not reviewed against the record yet | open |
 | B1 (wk 4) | Says nothing about the nightly shutdown cancelling queued entry orders (a known defect); links to C2 (wk 16) | open — needs a paragraph |
 | D1 (wk 7) | Presents TimescaleDB as the production store. Production ran plain PostgreSQL; hypertables existed only in development and CI | open — needs a rewrite or a reframe |
 | 30 drafts | Footer says "a real, live system" | open |
 | E1 (published) | Said all three defensive overlays reduced drawdown (two did; dual momentum made it worse); that the momentum GO was "comfortably above SPY" and lasted "about a day" (thin margin, about two and a half days); that the stop-rule was fixed before the first run (it was fixed before the fourth hypothesis); and described the earnings-drift test as using earnings surprises (it used a price-jump proxy). Intro and footer said the system is live | fixed 2026-12-08 ([#4](https://github.com/mizolutions/site/pull/4)) |
-| 12 drafts | 28 links (14 EN + 14 ES) to posts scheduled later: A1→A2, B1→C2, C3→C2, D1→D2/D6, A2→A3, B2→A5, D3→D4/A6, F1→F2, F3→D6, D2→E7, D5→D6, F2→F4 | open |
+| 12 drafts | 28 links (14 EN + 14 ES) to posts scheduled later: A1→A2, B1→C2, C3→C2, D1→D2/D6, A2→A3, B2→A5, D3→D4/A6, F1→F2, F3→D6, D2→E7, D5→D6, F2→F4 | handled 2026-12-08 by the link guard ([#6](https://github.com/mizolutions/site/pull/6)) |
 | A0 (published) | Metric names were illustrative, not the ones the system published; a slippage alert that never existed; two SLOs that were not the ones defined, and an error budget for every SLO (only the availability SLOs had one); "we killed more alarms than we added" (not supported); a tracing section that implied distributed tracing, which the system never had | fixed 2026-12-08 ([#4](https://github.com/mizolutions/site/pull/4)) |
 | Site | On blog posts the header language switch and the `hreflang` alternates point to `/<lang>/blog/<same-slug>`, a 404 because EN and ES slugs differ | fixed 2026-12-07 ([#3](https://github.com/mizolutions/site/pull/3)) |

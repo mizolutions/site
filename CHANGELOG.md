@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Links to posts that are not live yet are unwrapped in production.** Queued
+  posts link to siblings that publish later (28 links in 12 posts). A rehype
+  plugin (`src/utils/rehype-unpublished-links.mjs`) turns such a link into plain
+  text in production builds; it comes back on the first rebuild after the
+  target goes live. Dev is unaffected. Prepared on 2026-11-24, published now.
 - **The newsletter starts from the first post.** No post had been emailed, so
   the two posts that have been live since June go out first, one per Monday
   (2026-12-14 and 2026-12-21), and the queued post follows on 2026-12-28. New
@@ -46,6 +51,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   disclosure decision) items.
 
 ### Changed
+- **Keepalive for the weekly rebuild.** GitHub disables scheduled workflows
+  after 60 days without repository activity, which is how the rebuild stopped
+  on 2026-09-07. `weekly-publish.yml` now re-enables itself through the API on
+  every run (`actions: write`). Prepared on 2026-11-24, published now.
+- **Queue dated on consecutive Mondays.** The 31 queued pairs follow BLOG_PLAN
+  §5 from 2027-01-04 to 2027-08-02. Their placeholder dates were mostly
+  Tuesdays, which a Monday rebuild would have published six days late. All of
+  them are still `draft: true`.
 - **Weekly rebuild re-enabled and moved to Monday 00:09 UTC** (was 05:09).
   GitHub had disabled the workflow on 2026-09-07 after 60 days without
   repository activity. With the 05:09 slot, ten runs started 3.1 h late on
