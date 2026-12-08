@@ -5,8 +5,8 @@ kicker: Caso de estudio
 title: Trinitrade — operar un sistema de trading en vivo como un problema de confiabilidad
 description: >-
   Una plataforma de trading algorítmico de grado producción que diseñé, construí
-  y operé de extremo a extremo como operador único — correcta, observable,
-  auditable y barata de operar. El titular no es la ganancia; es la disciplina
+  y operé de extremo a extremo como operador único — observable, auditable y
+  barata de operar. El titular no es la ganancia; es la disciplina
   de ingeniería, incluyendo demostrar que no había edge y parar con honestidad.
 backLabel: ← Inicio
 ---

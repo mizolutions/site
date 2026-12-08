@@ -40,7 +40,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The same database correction lands in the topology diagram
   (`a1-aws-topology.svg`, label edited in place), the home case-study teaser and
   the featured-project line on `/misael`. Mirrors the corrected README of the
-  public `mizolutions/trinitrade` repo. RAID D-09; open follow-ups in S-24.
+  public `mizolutions/trinitrade` repo. Three copy adjustments go with it: the
+  case-study lead no longer says "correct", the hero stack chip reads
+  PostgreSQL, and the home copy (meta description, hero, teaser) no longer
+  calls the platform "live". RAID D-09; open follow-ups in S-24.
 - **Contact address → `ping@mizolutions.com`** (was `hello@`), in `src/consts.ts`
   + `.env.example`; CTA and footer updated across EN/ES. Mailbox to be provisioned
   via **Zoho Mail Free** + Route53 DNS (S-20).
