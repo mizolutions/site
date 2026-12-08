@@ -3,7 +3,7 @@
 > **R**isks · **A**ssumptions · **I**ssues · **D**ecisions
 > Tabla viva. Actualizar en cada cierre de sesión si hubo cambios.
 > Si un ítem lleva > 30 días sin movimiento, re-evaluar o cerrar.
-> **Última actualización:** 2026-12-03 (D-09: caso de estudio de Trinitrade corregido tras la auditoría post-cierre; pendientes derivados en S-24). El resto de la tabla no se revisó en esta actualización.
+> **Última actualización:** 2026-12-07 (D-09: caso de estudio de Trinitrade corregido tras la auditoría post-cierre, con tres ajustes de copy aprobados por el operador; pendientes derivados en S-24). El resto de la tabla no se revisó en esta actualización.
 > **Actualización previa:** 2026-06-16 (identidades: footer honesto S-02 ✅ + tareas S-20..S-23 para email/LinkedIn/X/GitHub-profile; backlog S-01..S-23)
 
 ---
@@ -66,7 +66,7 @@
 | S-21 | Crear LinkedIn company page `mizolutions` (humano) | Growth | P3 | ⬜ | Signup humano en LinkedIn; reservar handle `mizolutions`. Al existir, descomentar en `consts.ts` |
 | S-22 | Crear X `@mizolutions` (humano) | Growth | P3 | ⬜ | Signup humano en X (teléfono/captcha); reservar `@mizolutions`. Al existir, descomentar en `consts.ts` |
 | S-23 | Pulir perfil del GitHub org `mizolutions` | Gov | P4 | ⬜ | El org existe (1 repo) pero sin nombre/avatar/descripción/URL. Añadir nombre "Mizolutions", desc, link a `mizolutions.com`, avatar |
-| S-24 | Pendientes derivados de la corrección del caso de estudio (D-09) | Content | P2 | ⬜ | **(1)** Borrador del post `timescaledb-hypertables-market-data` (EN) y `timescaledb-hypertables-datos-mercado` (ES), `draft: true`, fecha 2026-12-08: presenta TimescaleDB como la arquitectura real de Trinitrade; corregir antes de publicarlo. **(2)** CV en PDF (`public/MisaelTenorio_DevOps_SRE.pdf`): la línea de Trinitrade dice `RDS/TimescaleDB`; hay que regenerarlo. **(3)** Decisiones de copy del operador: el chip «TimescaleDB» del hero (`Hero.astro`) y la palabra «correct» / «correcta» del lead del caso de estudio, que ahora convive con el §7 de defectos |
+| S-24 | Pendientes derivados de la corrección del caso de estudio (D-09) | Content | P2 | ⬜ | **(1)** Borrador del post `timescaledb-hypertables-market-data` (EN) y `timescaledb-hypertables-datos-mercado` (ES), `draft: true`, fecha 2026-12-08: presenta TimescaleDB como la arquitectura real de Trinitrade; corregir antes de publicarlo. **(2)** CV en PDF (`public/MisaelTenorio_DevOps_SRE.pdf`): la línea de Trinitrade dice `RDS/TimescaleDB`; hay que regenerarlo. **(3)** ✅ Resuelto 2026-12-07 con el OK del operador: el chip del hero dice «PostgreSQL», el lead del caso de estudio ya no dice «correct» / «correcta», y la home ya no llama «live» / «en vivo» a la plataforma (meta descripción, hero y teaser) |
 
 ---
 
@@ -82,4 +82,4 @@
 | D-08 | 2026-06-16 | Realidad de identidades: **GitHub org existe** (link real); **email/LinkedIn/X NO** → footer muestra solo lo real; email se cablea por DNS (agente) + signup (operador); LinkedIn/X son signup humano. Handle consistente: `mizolutions` | — |
 | D-06 | 2026-06-16 | Repo `mizolutions/site` **público** (build-in-public), separado del trading-system. *(Creado privado; flipeado a público a petición del operador el 2026-06-16.)* | — |
 | D-07 | 2026-06-16 | Tracking del backlog completo (S-01..S-19) en RAID + ROADMAP; pendiente la decisión consciente de redacción de account-ids (S-11) | — |
-| D-09 | 2026-12-03 | Caso de estudio de Trinitrade **corregido tras una auditoría post-cierre** del repo de trading: producción corrió sobre PostgreSQL plano en RDS (no TimescaleDB), ninguna orden llegó a ejecutarse en vivo, y un §7 nuevo lista los 8 defectos latentes encontrados, sin corregir. Misma corrección de base de datos en el diagrama de topología, el teaser de la home y `/misael`. Sigue el marco honesto y sin P&L | [ADR-002](../adr/002-consultancy-positioning-trinitrade-case-study.md) |
+| D-09 | 2026-12-03 | Caso de estudio de Trinitrade **corregido tras una auditoría post-cierre** del repo de trading: producción corrió sobre PostgreSQL plano en RDS (no TimescaleDB), ninguna orden llegó a ejecutarse en vivo, y un §7 nuevo lista los 8 defectos latentes encontrados, sin corregir. Misma corrección de base de datos en el diagrama de topología, el teaser de la home, el chip del hero y `/misael`. El lead ya no dice «correct» y la home ya no describe la plataforma como «live» (ajustes del 2026-12-07). Sigue el marco honesto y sin P&L | [ADR-002](../adr/002-consultancy-positioning-trinitrade-case-study.md) |

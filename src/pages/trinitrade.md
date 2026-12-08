@@ -5,8 +5,8 @@ kicker: Case study
 title: Trinitrade — operating a live trading system as a reliability problem
 description: >-
   A production-grade algorithmic-trading platform I designed, built, and ran
-  end-to-end as a single operator — correct, observable, auditable, and cheap to
-  run. The headline isn't profit; it's the engineering discipline, including
+  end-to-end as a single operator — observable, auditable, and cheap to run.
+  The headline isn't profit; it's the engineering discipline, including
   proving there was no edge and stopping honestly.
 backLabel: ← Home
 ---
