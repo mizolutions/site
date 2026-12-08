@@ -1,15 +1,16 @@
 ---
 title: 'Anything not in IaC will drift: the deploy that silently reverted production'
-description: 'A routine deploy quietly flipped my live trading system back to paper mode — for days — because one setting lived outside Infrastructure as Code. The incident, the root cause, and why "declarative everything" is the only fix.'
-pubDate: 2026-08-18
+description: 'A routine deploy quietly flipped my live trading system back to paper mode — for most of a day — because one setting lived outside Infrastructure as Code. The incident, the root cause, and why "declarative everything" is the only fix.'
+pubDate: 2026-12-14
 lang: 'en'
-draft: true
+draft: false
 tags: ['devops', 'iac', 'aws', 'sre', 'incident']
 ---
 
 The most dangerous deploy isn't the one that fails loudly. It's the one that succeeds — and silently changes
-something you never asked it to. I shipped one of those on [Trinitrade](/trinitrade), my live trading system, and
-it taught me a law I now treat as non-negotiable: **anything not in Infrastructure as Code will drift.**
+something you never asked it to. I shipped one of those on [Trinitrade](/trinitrade), my live trading system at
+the time, and it taught me a law I now treat as non-negotiable: **anything not in Infrastructure as Code will
+drift.**
 
 Here's the incident, the root cause that makes it so sneaky, and the fix.
 
@@ -22,10 +23,10 @@ and updates the running service directly. It worked. The system was live.
 Days later, I shipped a completely unrelated change: activating a small risk feature flag, deployed through my
 normal Infrastructure-as-Code path (`cdk deploy`). The deploy succeeded. Green across the board.
 
-Except it had also, silently, **flipped the broker back to paper mode.** The system had been quietly trading on the
-*paper* account — not the live one — and I only noticed days later when I went to verify a deposit and the numbers
-didn't line up. No alarm fired. Nothing crashed. The deploy did exactly what it was written to do; the problem was
-what it was written to do.
+Except it had also, silently, **flipped the broker back to paper mode.** The system had been quietly connected to
+the *paper* account — not the live one — and I only noticed the next day, when I went to verify a deposit and the
+numbers didn't line up. No alarm fired. Nothing crashed. The deploy did exactly what it was written to do; the
+problem was what it was written to do.
 
 <figure>
   <img src="/blog/anything-not-in-iac-drifts/incident.svg" alt="Sequence: the operator switches the service to live out-of-band, ECS runs live invisibly to CloudFormation, then an unrelated cdk deploy re-asserts the template's paper task definition and silently reverts the service to paper" loading="lazy" />
@@ -65,8 +66,8 @@ plan is not a promise about reality; it's a promise about the template.
 ## The fix: make everything declarative
 
 The fix wasn't "be more careful with deploys." Careful doesn't scale, and it failed here precisely because the
-deploy *looked* safe. The fix was to **delete the out-of-band path entirely** and make the broker mode a
-first-class, declarative part of the infrastructure:
+deploy *looked* safe. The fix was to **stop going live out of band** and make the broker mode a first-class,
+declarative part of the infrastructure:
 
 - The paper/live mode became **CDK context** — a value in the IaC config, version-controlled, that the template
   reads. Flipping modes is now a code change with a real diff, reviewed and committed.
@@ -78,9 +79,10 @@ first-class, declarative part of the infrastructure:
   <figcaption>The fix — move the setting from an out-of-band script into the template itself, so every deploy preserves it.</figcaption>
 </figure>
 
-Now there is exactly one source of truth. A `cdk deploy` can never silently revert the broker mode, because the
-broker mode *is* in the thing being deployed. The whole class of "why did production change?" incidents disappears
-— not because I'm more careful, but because there's no longer an out-of-band place for reality to hide.
+Now the template is the source of truth. A `cdk deploy` can no longer silently undo a go-live, because the broker
+mode *is* in the thing being deployed. The whole class of "why did production change?" incidents disappears from
+the normal path — not because I'm more careful, but because going live no longer has an out-of-band step where
+reality can hide.
 
 ## The law, and where it bites everyone
 
@@ -111,11 +113,11 @@ production always matches the code you can read.
 From my own work on **Trinitrade**:
 
 - The full [Trinitrade case study](/trinitrade) — the architecture this incident hardened.
-- Related research-discipline posts: [pre-registration for backtests](/blog/pre-registration-backtests) and [seven strategies, no edge](/blog/no-trading-edge-seven-strategies).
+- Related posts: [seven strategies, no edge](/blog/no-trading-edge-seven-strategies) and [from storing logs to real observability](/blog/logs-to-observability).
 - The sanitized [public repository](https://github.com/mizolutions/trinitrade) and [about me](/misael).
 
 ---
 
-*Trinitrade is a real, live system I designed, built, and operated solo. This incident — and the declarative fix —
-are documented as dated decision records. The sanitized source lives in the [case study](/trinitrade) and the
-[public repository](https://github.com/mizolutions/trinitrade).*
+*Trinitrade is a real system I designed, built, operated solo, and then concluded deliberately. This incident —
+and the declarative fix — are documented as dated decision records. The sanitized source lives in the
+[case study](/trinitrade) and the [public repository](https://github.com/mizolutions/trinitrade).*

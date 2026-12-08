@@ -1,15 +1,15 @@
 ---
 title: 'Lo que no está en IaC, deriva: el deploy que revirtió producción en silencio'
-description: 'Un deploy rutinario volvió mi sistema de trading en vivo a modo paper — durante días — porque un ajuste vivía fuera de la Infraestructura como Código. El incidente, la causa raíz, y por qué "todo declarativo" es el único arreglo.'
-pubDate: 2026-08-18
+description: 'Un deploy rutinario volvió mi sistema de trading en vivo a modo paper — durante la mayor parte de un día — porque un ajuste vivía fuera de la Infraestructura como Código. El incidente, la causa raíz, y por qué "todo declarativo" es el único arreglo.'
+pubDate: 2026-12-14
 lang: 'es'
-draft: true
+draft: false
 tags: ['devops', 'iac', 'aws', 'sre', 'incident']
 ---
 
 El deploy más peligroso no es el que falla ruidosamente. Es el que tiene éxito — y cambia en silencio algo que
-nunca pediste. Envié uno de esos en [Trinitrade](/es/trinitrade), mi sistema de trading en vivo, y me enseñó una
-ley que ahora trato como innegociable: **lo que no está en la Infraestructura como Código, deriva.**
+nunca pediste. Envié uno de esos en [Trinitrade](/es/trinitrade), que entonces era mi sistema de trading en vivo,
+y me enseñó una ley que ahora trato como innegociable: **lo que no está en la Infraestructura como Código, deriva.**
 
 Aquí va el incidente, la causa raíz que lo hace tan traicionero, y el arreglo.
 
@@ -22,8 +22,8 @@ definition y actualizan el servicio en marcha directamente. Funcionó. El sistem
 Días después, envié un cambio totalmente no relacionado: activar un pequeño feature flag de riesgo, desplegado por
 mi ruta normal de Infraestructura como Código (`cdk deploy`). El deploy tuvo éxito. Verde por todos lados.
 
-Salvo que también, en silencio, **volvió el bróker a modo paper.** El sistema había estado operando calladamente
-en la cuenta *paper* — no en la live — y solo lo noté días después cuando fui a verificar un depósito y los
+Salvo que también, en silencio, **volvió el bróker a modo paper.** El sistema había estado conectado calladamente
+a la cuenta *paper* — no a la live — y solo lo noté al día siguiente, cuando fui a verificar un depósito y los
 números no cuadraban. Ninguna alarma se disparó. Nada se rompió. El deploy hizo exactamente lo que estaba escrito
 para hacer; el problema era lo que estaba escrito para hacer.
 
@@ -65,8 +65,8 @@ advertirme. Un plan limpio no es una promesa sobre la realidad; es una promesa s
 ## El arreglo: hacer todo declarativo
 
 El arreglo no fue "ten más cuidado con los deploys." El cuidado no escala, y aquí falló precisamente porque el
-deploy *parecía* seguro. El arreglo fue **eliminar la ruta fuera de banda por completo** y hacer el modo del
-bróker una parte declarativa y de primera clase de la infraestructura:
+deploy *parecía* seguro. El arreglo fue **dejar de ir a live fuera de banda** y hacer el modo del bróker una
+parte declarativa y de primera clase de la infraestructura:
 
 - El modo paper/live pasó a ser **contexto de CDK** — un valor en la config de IaC, versionado, que la plantilla
   lee. Cambiar de modo ahora es un cambio de código con un diff real, revisado y commiteado.
@@ -78,10 +78,10 @@ bróker una parte declarativa y de primera clase de la infraestructura:
   <figcaption>El arreglo — mover el ajuste de un script fuera de banda a la plantilla misma, para que cada deploy lo preserve.</figcaption>
 </figure>
 
-Ahora hay exactamente una fuente de verdad. Un `cdk deploy` nunca puede revertir en silencio el modo del bróker,
+Ahora la plantilla es la fuente de verdad. Un `cdk deploy` ya no puede deshacer en silencio el switch a live,
 porque el modo del bróker *está* en lo que se despliega. La clase entera de incidentes "¿por qué cambió
-producción?" desaparece — no porque yo sea más cuidadoso, sino porque ya no hay un lugar fuera de banda donde la
-realidad pueda esconderse.
+producción?" desaparece de la ruta normal — no porque yo sea más cuidadoso, sino porque ir a live ya no tiene un
+paso fuera de banda donde la realidad pueda esconderse.
 
 ## La ley, y dónde le pega a todos
 
@@ -114,11 +114,11 @@ tu favor*, garantizando que producción siempre coincida con el código que pued
 De mi propio trabajo en **Trinitrade**:
 
 - El [caso de estudio completo de Trinitrade](/es/trinitrade) — la arquitectura que este incidente endureció.
-- Posts relacionados de disciplina de research: [pre-registro de backtests](/es/blog/pre-registro-backtests) y [siete estrategias, sin edge](/es/blog/sin-edge-siete-estrategias).
+- Posts relacionados: [siete estrategias, sin edge](/es/blog/sin-edge-siete-estrategias) y [de guardar logs a tener observabilidad de verdad](/es/blog/de-logs-a-observabilidad).
 - El [repositorio público](https://github.com/mizolutions/trinitrade) sanitizado y [sobre mí](/es/misael).
 
 ---
 
-*Trinitrade es un sistema real y en vivo que diseñé, construí y operé en solitario. Este incidente — y el arreglo
-declarativo — están documentados como decisiones fechadas. El código sanitizado vive en el [caso de estudio](/es/trinitrade)
-y el [repositorio público](https://github.com/mizolutions/trinitrade).*
+*Trinitrade es un sistema real que diseñé, construí, operé en solitario, y luego concluí deliberadamente. Este
+incidente — y el arreglo declarativo — están documentados como decisiones fechadas. El código sanitizado vive en el
+[caso de estudio](/es/trinitrade) y el [repositorio público](https://github.com/mizolutions/trinitrade).*
