@@ -101,7 +101,7 @@
 > `Person` en /misael, `ProfessionalService`+`WebSite` en la home, `TechArticle` en /trinitrade. **(4) Google
 > Search Console:** dominio **verificado** vía TXT `google-site-verification=...` añadido a la zona Route53
 > `Z062327723TCUEVA9TY8M` (cuenta PROD, vía `dc-aws` change-batch base64); sitemap `sitemap-index.xml` enviado
-> (GSC procesando — el 503 al fetch desde la red corporativa es el sinkhole de Palo Alto, no el sitio; deploy
+> (GSC procesando — el 503 al hacer fetch era un bloqueo de la red local, no del sitio; deploy
 > Vercel `6df0735` = success). **(5) Newsletter S-03:** endpoint Buttondown legacy `.email` (302-redirect que
 > tira el POST) → `.com` + CSP `form-action` actualizada; cuenta `mizolutions` creada pero **en revisión** por
 > Buttondown (el form devuelve su página de error de cuenta-no-aprobada, no un fallo del sitio). Expectativa SEO

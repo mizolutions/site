@@ -130,11 +130,10 @@ newsletter del 2026-12-14 y paso a auto-send; **(b)** revisión previa del sigui
 DMARC; **(e)** Fase 2 social, Search Console y deuda menor (S-05 analytics, S-06 ES 404, S-09 www→apex).
 El sitio ya está LIVE; el trabajo es contenido + crecimiento + automatización, sin romper el minimalismo ni la marca.
 
-> ⚠️ **Footgun de entorno:** la red corporativa del operador (Palo Alto/Mastercard) **sinkholea `mizolutions.com`**
-> → cualquier fetch/curl/navegador desde aquí da **503** (página de bloqueo, NO fallo del sitio). Para verificar
-> el sitio en vivo usa `gh api repos/mizolutions/site/commits/<sha>/status` (Vercel=success) o pide al operador
-> que lo abra desde su red personal. Push: commit como `Mizolutions`/`ping@mizolutions.com` (gh auth ya configurado).
-> El 2026-12-07 `curl` desde la máquina de trabajo sí devolvió el sitio real: comprobar antes de darlo por bloqueado.
+> ⚠️ **Footgun de entorno:** algunas redes filtran `mizolutions.com` y devuelven **503** a cualquier
+> fetch/curl/navegador (página de bloqueo, NO fallo del sitio). No ocurre siempre: probar primero. Si pasa,
+> verificar el sitio con `gh api repos/mizolutions/site/commits/<sha>/status` (Vercel=success) o desde otra red.
+> Push: commit como `Mizolutions`/`ping@mizolutions.com` (gh auth ya configurado).
 >
 > ⚠️ **Fechas en builds locales:** Vercel construye en UTC. En una máquina con otra zona horaria las fechas de los
 > posts salen un día antes; usar `TZ=UTC npm run build`.
