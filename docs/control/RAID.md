@@ -3,7 +3,7 @@
 > **R**isks · **A**ssumptions · **I**ssues · **D**ecisions
 > Tabla viva. Actualizar en cada cierre de sesión si hubo cambios.
 > Si un ítem lleva > 30 días sin movimiento, re-evaluar o cerrar.
-> **Última actualización:** 2026-12-07 (D-09: caso de estudio de Trinitrade corregido tras la auditoría post-cierre, con tres ajustes de copy aprobados por el operador; pendientes derivados en S-24). El resto de la tabla no se revisó en esta actualización.
+> **Última actualización:** 2026-12-07 (D-09: caso de estudio de Trinitrade corregido tras la auditoría post-cierre, con tres ajustes de copy aprobados por el operador; pendientes derivados en S-24. D-10: cola del blog reanudada con C1 y cron movido a lunes 00:09 UTC; S-03 actualizado y S-25 nuevo). El resto de la tabla no se revisó en esta actualización.
 > **Actualización previa:** 2026-06-16 (identidades: footer honesto S-02 ✅ + tareas S-20..S-23 para email/LinkedIn/X/GitHub-profile; backlog S-01..S-23)
 
 ---
@@ -45,7 +45,7 @@
 |---|---|---|---|---|---|
 | S-01 | Publicar 1er post del blog (flip `draft:false`) | Content | P2 | ✅ | **Hecho 2026-06-16:** _logs→observabilidad_ publicado EN (`/blog/logs-to-observability`) + ES (`/es/blog/de-logs-a-observabilidad`); build 7 páginas, check 0/0/0 |
 | S-02 | Footer honesto: solo enlaces reales (sin links muertos) | Content | P2 | ✅ | **Hecho 2026-06-16:** verificado que `github.com/mizolutions` **sí existe** (org del repo) → footer = GitHub + email; X/LinkedIn comentados en `consts.ts` hasta crearse (S-21/S-22) |
-| S-03 | Conectar newsletter Buttondown + probar form | Growth | P3 | ⬜ | `PUBLIC_BUTTONDOWN_USERNAME` real (env Vercel o `consts.ts`); enviar un test de alta |
+| S-03 | Conectar newsletter Buttondown + probar form | Growth | P3 | 🔄 | Form conectado (usuario `mizolutions`, newsletter «The Reliability Log»). RSS-to-email sobre `/newsletter.xml`: el operador lo dio por configurado el 2026-12-07; desde el repo no se puede comprobar. **Primera prueba de extremo a extremo: lunes 2026-12-14 con C1** (D-10). Falta: dominio de envío propio (SPF/DKIM) y DMARC |
 | S-04 | OG image 1200×630 + `twitter:card=summary_large_image` | SEO | P3 | ⬜ | Hoy sin `og:image`/`twitter:image`; añadir asset en `public/` + meta en `BaseHead.astro` |
 | S-05 | Vercel Web Analytics (sin cookies) | Analytics | P3 | ⬜ | No cableado; sin cookies → sin banner. Mide tráfico por locale (valida A-01) |
 | S-06 | Página 404 en ES | Content/i18n | P3 | ⬜ | Solo existe `/404` (EN); un visitante ES ve el 404 en inglés |
@@ -67,6 +67,7 @@
 | S-22 | Crear X `@mizolutions` (humano) | Growth | P3 | ⬜ | Signup humano en X (teléfono/captcha); reservar `@mizolutions`. Al existir, descomentar en `consts.ts` |
 | S-23 | Pulir perfil del GitHub org `mizolutions` | Gov | P4 | ⬜ | El org existe (1 repo) pero sin nombre/avatar/descripción/URL. Añadir nombre "Mizolutions", desc, link a `mizolutions.com`, avatar |
 | S-24 | Pendientes derivados de la corrección del caso de estudio (D-09) | Content | P2 | ⬜ | **(1)** Borrador del post `timescaledb-hypertables-market-data` (EN) y `timescaledb-hypertables-datos-mercado` (ES), `draft: true`, fecha 2026-12-08: presenta TimescaleDB como la arquitectura real de Trinitrade; corregir antes de publicarlo. **(2)** CV en PDF (`public/MisaelTenorio_DevOps_SRE.pdf`): la línea de Trinitrade dice `RDS/TimescaleDB`; hay que regenerarlo. **(3)** ✅ Resuelto 2026-12-07 con el OK del operador: el chip del hero dice «PostgreSQL», el lead del caso de estudio ya no dice «correct» / «correcta», y la home ya no llama «live» / «en vivo» a la plataforma (meta descripción, hero y teaser) |
+| S-25 | Revisión previa a publicación de la cola del blog | Content | P2 | 🔄 | Lista y hallazgos en [BLOG_PLAN §9](BLOG_PLAN.md). C1 hecho. Siguientes: A1 (2026-12-21; enlaza a A2, sin publicar) y B1 (2026-12-28; no menciona el defecto del apagado nocturno y enlaza a C2). También: el pie «a real, live system» en 30 borradores y en E1 (publicado), y la frase de A0 (publicado) sobre una alerta de slippage que no existió; lo ya publicado requiere el OK del operador |
 
 ---
 
@@ -83,3 +84,4 @@
 | D-06 | 2026-06-16 | Repo `mizolutions/site` **público** (build-in-public), separado del trading-system. *(Creado privado; flipeado a público a petición del operador el 2026-06-16.)* | — |
 | D-07 | 2026-06-16 | Tracking del backlog completo (S-01..S-19) en RAID + ROADMAP; pendiente la decisión consciente de redacción de account-ids (S-11) | — |
 | D-09 | 2026-12-03 | Caso de estudio de Trinitrade **corregido tras una auditoría post-cierre** del repo de trading: producción corrió sobre PostgreSQL plano en RDS (no TimescaleDB), ninguna orden llegó a ejecutarse en vivo, y un §7 nuevo lista los 8 defectos latentes encontrados, sin corregir. Misma corrección de base de datos en el diagrama de topología, el teaser de la home, el chip del hero y `/misael`. El lead ya no dice «correct» y la home ya no describe la plataforma como «live» (ajustes del 2026-12-07). Sigue el marco honesto y sin P&L | [ADR-002](../adr/002-consultancy-positioning-trinitrade-case-study.md) |
+| D-10 | 2026-12-07 | **Cola del blog reanudada** tras cinco meses: C1 encolado para el lunes 2026-12-14 como primera prueba de extremo a extremo del newsletter. Cada borrador pasa una **revisión previa a publicación** ([BLOG_PLAN §9](BLOG_PLAN.md)) antes de tomar su turno, porque se escribieron cuando el sistema seguía desplegado. Rebuild semanal reactivado y movido a **lunes 00:09 UTC**: con 05:09 UTC llegó a correr a las 11:31 UTC, a hora y media del envío de las 13:00 | — |
