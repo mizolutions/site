@@ -1,5 +1,5 @@
 import rss from '@astrojs/rss';
-import { getPublishedPosts } from '../utils/posts';
+import { getPublishedPosts, hasArrived } from '../utils/posts';
 import { SITE } from '../consts';
 
 function escapeHtml(s) {
@@ -15,6 +15,12 @@ function escapeHtml(s) {
  * Each item is ONE logical post, pairing its EN and ES versions (matched by
  * shared `pubDate`), so subscribers get a single bilingual email per week:
  * English teaser on top, Spanish teaser below, each linking to the full post.
+ *
+ * An item is dated, and first appears, on the day its post is emailed. That
+ * is the post's `pubDate`, except for posts that were live before the
+ * newsletter existed: those carry a `newsletterDate`. Buttondown ignores items
+ * dated before the feed was connected and tells items apart by `guid`, so a
+ * re-issued post also gets a guid of its own.
  */
 export async function GET(context) {
   const all = await getPublishedPosts(); // both languages, newest first
@@ -30,6 +36,7 @@ export async function GET(context) {
   const items = [...groups.values()]
     .map((pair) => {
       const primary = pair.en ?? pair.es;
+      const reissued = pair.en?.data.newsletterDate ?? pair.es?.data.newsletterDate;
       const enUrl = pair.en ? `${SITE.url}/blog/${pair.en.id}` : null;
       const esUrl = pair.es ? `${SITE.url}/es/blog/${pair.es.id}` : null;
       const parts = [];
@@ -46,14 +53,19 @@ export async function GET(context) {
             `<p><a href="${esUrl}">Leer en español →</a></p>`
         );
       }
+      const link = enUrl ?? esUrl;
       return {
         title: primary.data.title,
         description: primary.data.description,
-        pubDate: primary.data.pubDate,
-        link: enUrl ?? esUrl,
+        pubDate: reissued ?? primary.data.pubDate,
+        link,
         content: parts.join('\n'),
+        ...(reissued && {
+          customData: `<guid isPermaLink="false">${link}#newsletter-${reissued.toISOString().slice(0, 10)}</guid>`,
+        }),
       };
     })
+    .filter((item) => hasArrived(item.pubDate))
     .sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
   return rss({

@@ -17,6 +17,11 @@ export function isPublished(data: Post['data']): boolean {
   return data.draft !== true && data.pubDate.valueOf() <= Date.now();
 }
 
+/** True once `date` has arrived at build time. In dev every date counts as arrived. */
+export function hasArrived(date: Date): boolean {
+  return !import.meta.env.PROD || date.valueOf() <= Date.now();
+}
+
 /** All published posts (optionally for one language), newest first. */
 export async function getPublishedPosts(lang?: Lang): Promise<Post[]> {
   const posts = await getCollection(

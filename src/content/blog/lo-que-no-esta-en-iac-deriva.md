@@ -1,7 +1,7 @@
 ---
 title: 'Lo que no está en IaC, deriva: el deploy que revirtió producción en silencio'
 description: 'Un deploy rutinario volvió mi sistema de trading en vivo a modo paper — durante la mayor parte de un día — porque un ajuste vivía fuera de la Infraestructura como Código. El incidente, la causa raíz, y por qué "todo declarativo" es el único arreglo.'
-pubDate: 2026-12-14
+pubDate: 2026-12-28
 lang: 'es'
 draft: false
 tags: ['devops', 'iac', 'aws', 'sre', 'incident']

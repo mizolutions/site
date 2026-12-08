@@ -1,7 +1,7 @@
 ---
 title: 'Anything not in IaC will drift: the deploy that silently reverted production'
 description: 'A routine deploy quietly flipped my live trading system back to paper mode — for most of a day — because one setting lived outside Infrastructure as Code. The incident, the root cause, and why "declarative everything" is the only fix.'
-pubDate: 2026-12-14
+pubDate: 2026-12-28
 lang: 'en'
 draft: false
 tags: ['devops', 'iac', 'aws', 'sre', 'incident']
