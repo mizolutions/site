@@ -21,7 +21,8 @@
 > (RAID D-12): los clones anteriores quedan desfasados y hay que volver a clonar. (4) **Recuperado el trabajo del
 > 2026-11-24** ([#6](https://github.com/mizolutions/site/pull/6), RAID D-13), que solo existía sin confirmar en una copia local: guard de enlaces a posts
 > aún no publicados, keepalive del cron y calendario de la cola en lunes consecutivos (2027-01-04 → 2027-08-02,
-> solo C1 armado).
+> solo C1 armado). El keepalive se comprobó en una corrida manual (hook HTTP 201, paso en `success`) y la copia
+> local del operador se reemplazó por un clon limpio.
 >
 > **🟢 Sesión 2026-12-07 — sitio corregido tras el cierre de Trinitrade + newsletter listo para su primera prueba.**
 > Primera sesión desde julio. (1) **Caso de estudio corregido** ([#1](https://github.com/mizolutions/site/pull/1), RAID D-09):
@@ -207,7 +208,7 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 | Hecho | Valor |
 |---|---|
 | Repo | `mizolutions/site` (**público**, build-in-public), `main` al día con #1–#6 (2026-12-08) |
-| Local | `/home/dc-user/workspace/mizolutions-site` (sibling del trading-system, **fuera** del workspace VS Code) — ⚠️ un clon anterior al 2026-12-08 está desfasado: volver a clonar (D-12) |
+| Local | `/home/dc-user/workspace/mizolutions-site` (sibling del trading-system, **fuera** del workspace VS Code) — clon limpio del 2026-12-08; cualquier otro clon anterior a esa fecha está desfasado: volver a clonar (D-12) |
 | Stack | Astro 5 estático, TypeScript, CSS tokens a mano, i18n EN/ES |
 | Hosting | Vercel (plan **Hobby** — ⚠️ uso comercial pide **Pro** por ToS) |
 | Dominio | `mizolutions.com` → `A 216.198.79.1` (Vercel), zona Route53 `Z062327723TCUEVA9TY8M` en cuenta PROD trading `520999258244` |
