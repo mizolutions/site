@@ -183,13 +183,15 @@ its `pubDate` has arrived (`<= build time`). To queue next week's post: set
 **Phase 0 — foundation (DONE).**
 - `src/utils/posts.ts` — `isPublished()` / `getPublishedPosts()` (draft + date gate; dev shows everything).
 - Feeds: `/rss.xml` (EN), `/es/rss.xml` (ES), `/newsletter.xml` (bilingual, pairs EN+ES by `pubDate`).
-- `.github/workflows/weekly-publish.yml` — Monday 13:00 UTC cron → Vercel Deploy Hook (`workflow_dispatch` for manual). No-ops until the secret is set.
+- `.github/workflows/weekly-publish.yml` — Monday 00:09 UTC cron → Vercel Deploy Hook (`workflow_dispatch` for manual). Early on purpose: scheduled runs start hours late. GitHub disables it after 60 days without repository activity; re-enable with `gh workflow enable weekly-publish.yml`.
 - `socialEN` frontmatter field — optional pre-written hook for the social leg.
 
-**Phase 1 — newsletter (blocked on Buttondown approval).** Enable Buttondown
-**RSS-to-email** add-on (+$9/mo) → point at `/newsletter.xml`, weekly Monday,
-auto-send → one bilingual email (EN top, ES below). Wire custom-domain sending
-(S-20: SPF/DKIM/DMARC in Route53) for deliverability.
+**Phase 1 — newsletter (first run: Monday 2026-12-14).** Buttondown
+**RSS-to-email** reads `/newsletter.xml`, weekly Monday 13:00 UTC → one bilingual
+email (EN top, ES below), created as a **draft** for the first sends, auto-send
+later. The operator reported it configured on 2026-12-07; that cannot be checked
+from the repo, so C1 on 2026-12-14 is the end-to-end test. Still open:
+custom-domain sending (SPF/DKIM/DMARC in Route53) for deliverability.
 
 **Phase 2 — social (blocked on accounts).** Create LinkedIn Company Page + X
 `@mizolutions`. Connect a scheduler (Publer/Buffer). English-only posts; copy
@@ -231,4 +233,4 @@ goes out (brand rule: IA propone, humano dispone).
 | 30 drafts + E1 (published) | Footer says "a real, live system" | open |
 | 12 drafts | 28 links (14 EN + 14 ES) to posts scheduled later: A1→A2, B1→C2, C3→C2, D1→D2/D6, A2→A3, B2→A5, D3→D4/A6, F1→F2, F3→D6, D2→E7, D5→D6, F2→F4 | open |
 | A0 (published) | "`slippage_bps` — measured per fill, alerted above 30 bps": no such alert existed, and the measured value was never stored | open — already live, needs the operator's OK |
-| Site | On blog posts the header language switch and the `hreflang` alternates point to `/<lang>/blog/<same-slug>`, a 404 because EN and ES slugs differ | open — bug, predates this pass |
+| Site | On blog posts the header language switch and the `hreflang` alternates point to `/<lang>/blog/<same-slug>`, a 404 because EN and ES slugs differ | fixed 2026-12-07 ([#3](https://github.com/mizolutions/site/pull/3)) |
