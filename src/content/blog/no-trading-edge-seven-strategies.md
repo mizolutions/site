@@ -10,8 +10,8 @@ tags: ['quant', 'research', 'backtesting', 'engineering-discipline', 'trading']
 Most engineering portfolios show you the thing that worked. This one starts with the thing that didn't — on
 purpose — because **how you handle a negative result says more about your judgment than any green dashboard.**
 
-I built **Trinitrade**, a live algorithmic-trading platform, end-to-end as a single operator: Infrastructure as
-Code, observability, a tamper-evident audit trail, the whole reliability stack. But the interesting question was
+I built and ran **Trinitrade**, an algorithmic-trading platform, end-to-end as a single operator: Infrastructure
+as Code, observability, a tamper-evident audit trail, the whole reliability stack. But the interesting question was
 never "can I build it?" It was **"is there a real, harvestable edge here — or am I about to fool myself?"**
 
 I ran a structured program to answer that honestly. It tested **seven distinct strategy families.** Every one of
@@ -26,14 +26,14 @@ edges, because you have thousands of knobs (universe, lookback, rebalance, thres
 them against. Turn enough knobs and *something* will look profitable. That's not signal — that's
 [multiple comparisons](https://en.wikipedia.org/wiki/Multiple_comparisons_problem) wearing a nice chart.
 
-So before I ran anything, I made the rules harder to game than my own optimism:
+So I made the rules harder to game than my own optimism, and wrote each one down before the runs it governed:
 
 - **Pre-registration.** Every hypothesis — its universe, rule, parameters, and the exact pass/fail criteria — was
   **frozen in a git commit before the backtest ran.** Git history then proves the criteria were set *a priori*,
   not moved after I saw the result. The universe of tickers is itself a parameter, so that got frozen too.
-- **A pre-committed stop-rule.** I fixed an attempt budget *before* starting (e.g. two "shots" per mechanism
-  class, and a program-level rule: a run of clean NO-GOs concludes the program). You don't get to run hypotheses
-  until one wins by luck and then declare victory.
+- **A pre-committed stop-rule.** After three hypotheses had failed, and before running a fourth, I fixed an attempt
+  budget (two "shots" per mechanism class, and later a program-level rule: a run of clean NO-GOs concludes the
+  program). You don't get to run hypotheses until one wins by luck and then declare victory.
 - **A multiple-comparisons-aware bar.** Acceptance wasn't just "beats SPY." It was a battery of criteria plus
   bias controls, with thin margins explicitly discounted.
 
@@ -58,14 +58,15 @@ Across two research tracks, I tested seven mechanism families. Here's the scoreb
 | 6 | Mean-reversion / statistical pairs | NO-GO |
 | 7 | Event-driven (post-earnings drift) | NO-GO |
 
-The first three are *defensive overlays* — they try to time when to step out of the market. All three reduced
-drawdown but produced **zero out-of-sample alpha**: cutting risk is not the same as beating the benchmark on a
+The first three are *defensive overlays* — they try to time when to step out of the market. Two of them reduced
+drawdown; the third, which rotates into bonds, made it slightly worse, because in 2022 bonds fell together with
+stocks. None produced **out-of-sample alpha**: cutting risk is not the same as beating the benchmark on a
 risk-adjusted basis. That distinction trips up a lot of people. A strategy that loses less in a crash but lags a
 simple buy-and-hold over the full cycle has not found an edge. It has found a worse version of cash.
 
 <figure>
-  <img src="/blog/no-trading-edge-seven-strategies/overlays.svg" alt="Diagram showing defensive overlays cut drawdown but lag buy-and-hold over the full cycle, netting zero out-of-sample alpha" loading="lazy" />
-  <figcaption>Defensive overlays cut drawdown but lag the benchmark over the cycle — reducing risk is not finding an edge.</figcaption>
+  <img src="/blog/no-trading-edge-seven-strategies/overlays.svg" alt="Diagram showing a defensive overlay that cuts drawdown but lags buy-and-hold over the full cycle, netting zero out-of-sample alpha" loading="lazy" />
+  <figcaption>A defensive overlay can cut drawdown and still lag the benchmark over the cycle — reducing risk is not finding an edge.</figcaption>
 </figure>
 
 Two of the seven are worth telling as their own stories, because they're where the discipline actually earned
@@ -74,7 +75,7 @@ its keep.
 ## The "edge" that was really survivorship bias
 
 Family #4, cross-sectional momentum (hold the recent winners), looked the most promising. On a broad universe it
-*passed* my criteria — a Sharpe ratio comfortably above SPY. For about a day, I had a GO.
+*passed* my criteria — a Sharpe ratio above SPY's, though by a thin margin. For a couple of days, I had a GO.
 
 Then I asked the uncomfortable question: **was that edge real, or was it an artifact of which names I let into
 the universe?** Today's index membership is contaminated by hindsight. A list of "today's large caps" run back to
@@ -95,10 +96,11 @@ what a separate decomposition test had predicted it would.
 
 ## The $0 control test that killed a t = 5.7
 
-Family #7, post-earnings-announcement drift, gave me the only genuinely real *signal* in the whole program. Names
-that jumped on an earnings surprise kept drifting in the same direction afterward — statistically, by a margin
-with a **t-statistic around 5.7**, positive in ten of eleven years. By the standards most people use, that's a
-slam dunk. "Five sigma. Ship it."
+Family #7, post-earnings-announcement drift, gave me the only genuinely real *signal* in the whole program. I
+tested it with a free, price-based stand-in for an earnings surprise: a one-day upward jump of three standard
+deviations or more. Names that made such a jump kept drifting up afterward — statistically, by a margin with a
+**t-statistic around 5.7**, positive in ten of eleven years. By the standards most people use, that's a slam
+dunk. "Five sigma. Ship it."
 
 I didn't ship it. I ran a control that costs nothing but discipline: **hedge out the market.** If the drift is
 real *alpha*, it should survive a market-neutral or beta-hedged construction. If it's just *beta* — the post-shock
@@ -120,7 +122,7 @@ data feed to chase a mirage.
 
 ## Concluding is a feature, not a failure
 
-When the stop-rule's budget was spent, I wrote a capstone decision: **the program concludes. Passive SPY is the
+When the stop-rule fired, I wrote a capstone decision: **the program concludes. Passive SPY is the
 honest benchmark.** No re-tuning a loser into a winner, no opening an eighth family hoping for a lucky draw.
 
 That last move is the one most people can't make. There's enormous pressure — especially when you've built all
@@ -163,6 +165,6 @@ From my own work on **Trinitrade**:
 
 ---
 
-*Trinitrade is a real, live system I designed, built, and operated solo. Every number here is traceable to a dated
-Architecture Decision Record. The sanitized source and architecture live in the
+*Trinitrade is a real system I designed, built, operated solo, and then concluded deliberately. Every number here
+is traceable to a dated Architecture Decision Record. The sanitized source and architecture live in the
 [case study](/trinitrade) and the [public repository](https://github.com/mizolutions/trinitrade).*

@@ -11,7 +11,7 @@ La mayoría de los portfolios de ingeniería te muestran lo que funcionó. Este 
 a propósito — porque **cómo manejas un resultado negativo dice más de tu criterio que cualquier dashboard en
 verde.**
 
-Construí **Trinitrade**, una plataforma de trading algorítmico en vivo, de extremo a extremo como operador único:
+Construí y operé **Trinitrade**, una plataforma de trading algorítmico, de extremo a extremo como operador único:
 Infraestructura como Código, observabilidad, una auditoría a prueba de manipulación, todo el stack de
 confiabilidad. Pero la pregunta interesante nunca fue "¿puedo construirlo?". Fue **"¿hay aquí un edge real y
 cosechable — o estoy a punto de engañarme a mí mismo?"**
@@ -29,15 +29,17 @@ dataset contra el cual ajustarlas. Gira suficientes perillas y *algo* parecerá 
 [problema de las comparaciones múltiples](https://es.wikipedia.org/wiki/Comparaciones_m%C3%BAltiples) disfrazado
 de buen gráfico.
 
-Así que antes de correr nada, hice las reglas más difíciles de hackear que mi propio optimismo:
+Así que hice las reglas más difíciles de hackear que mi propio optimismo, y dejé cada una por escrito antes de las
+corridas que gobernaba:
 
 - **Pre-registro.** Cada hipótesis — su universo, su regla, sus parámetros y los criterios exactos de
   aprobación/rechazo — quedó **congelada en un commit de git antes de correr el backtest.** El historial de git
   prueba que los criterios se fijaron *a priori*, no que se movieron tras ver el resultado. El universo de
   tickers es en sí mismo un parámetro, así que también se congeló.
-- **Una stop-rule pre-comprometida.** Fijé un presupuesto de intentos *antes* de empezar (p. ej. dos "tiros" por
-  clase de mecanismo, y una regla a nivel de programa: una racha de NO-GO limpios concluye el programa). No vale
-  correr hipótesis hasta que una gane por suerte y entonces cantar victoria.
+- **Una stop-rule pre-comprometida.** Tras tres hipótesis fallidas, y antes de correr la cuarta, fijé un
+  presupuesto de intentos (dos "tiros" por clase de mecanismo y, más adelante, una regla a nivel de programa: una
+  racha de NO-GO limpios concluye el programa). No vale correr hipótesis hasta que una gane por suerte y entonces
+  cantar victoria.
 - **Una barra consciente de las comparaciones múltiples.** Aceptar no era solo "le gana a SPY". Era una batería de
   criterios más controles de sesgo, descontando explícitamente los márgenes finos.
 
@@ -62,15 +64,16 @@ A lo largo de dos pistas de research probé siete familias de mecanismo. Aquí e
 | 6 | Reversión a la media / pairs estadísticos | NO-GO |
 | 7 | Event-driven (drift post-earnings) | NO-GO |
 
-Las primeras tres son *overlays defensivos* — intentan cronometrar cuándo salir del mercado. Las tres redujeron
-el drawdown pero produjeron **cero alpha out-of-sample**: recortar riesgo no es lo mismo que batir al benchmark en
+Las primeras tres son *overlays defensivos* — intentan cronometrar cuándo salir del mercado. Dos redujeron el
+drawdown; la tercera, que rota a bonos, lo empeoró un poco, porque en 2022 los bonos cayeron junto con las
+acciones. Ninguna produjo **alpha out-of-sample**: recortar riesgo no es lo mismo que batir al benchmark en
 base ajustada por riesgo. Esa distinción tumba a mucha gente. Una estrategia que pierde menos en un crash pero va
 por detrás de un simple buy-and-hold a lo largo del ciclo no encontró un edge. Encontró una versión peor del
 efectivo.
 
 <figure>
-  <img src="/blog/no-trading-edge-seven-strategies/overlays.svg" alt="Diagrama que muestra cómo los overlays defensivos recortan el drawdown pero van por detrás del buy-and-hold en el ciclo, dando cero alpha out-of-sample" loading="lazy" />
-  <figcaption>Los overlays defensivos recortan el drawdown pero van por detrás del benchmark en el ciclo — reducir riesgo no es encontrar un edge.</figcaption>
+  <img src="/blog/no-trading-edge-seven-strategies/overlays.svg" alt="Diagrama que muestra un overlay defensivo que recorta el drawdown pero va por detrás del buy-and-hold en el ciclo, dando cero alpha out-of-sample" loading="lazy" />
+  <figcaption>Un overlay defensivo puede recortar el drawdown y aun así ir por detrás del benchmark en el ciclo — reducir riesgo no es encontrar un edge.</figcaption>
 </figure>
 
 Dos de las siete merecen contarse como historias propias, porque son donde la disciplina realmente se ganó el
@@ -79,7 +82,8 @@ sueldo.
 ## El "edge" que en realidad era sesgo de supervivencia
 
 La familia #4, momentum transversal (mantener a los ganadores recientes), fue la más prometedora. En un universo
-amplio *pasó* mis criterios — un Sharpe cómodamente por encima de SPY. Durante un día, tuve un GO.
+amplio *pasó* mis criterios — un Sharpe por encima del de SPY, aunque por un margen fino. Durante un par de días,
+tuve un GO.
 
 Entonces hice la pregunta incómoda: **¿ese edge era real, o un artefacto de qué nombres dejé entrar al
 universo?** La membresía del índice de hoy está contaminada por la retrospectiva. Una lista de "los large caps de
@@ -102,8 +106,9 @@ exactamente lo que un test de descomposición separado había predicho.
 
 ## El test de control de $0 que mató un t = 5.7
 
-La familia #7, drift post-anuncio de resultados, dio la única *señal* genuinamente real de todo el programa. Los
-nombres que saltaban tras una sorpresa de earnings seguían derivando en la misma dirección después —
+La familia #7, drift post-anuncio de resultados, dio la única *señal* genuinamente real de todo el programa. La
+probé con un sustituto gratuito, basado en precio, de la sorpresa de earnings: un salto al alza de un día de tres
+desviaciones estándar o más. Los nombres que daban ese salto seguían derivando al alza después —
 estadísticamente, por un margen con un **t-statistic cercano a 5.7**, positivo en diez de once años. Para los
 estándares que usa la mayoría, eso es un slam dunk. "Cinco sigma. A producción."
 
@@ -128,7 +133,7 @@ pagar un feed de datos premium para perseguir un espejismo.
 
 ## Concluir es una característica, no un fracaso
 
-Cuando se agotó el presupuesto de la stop-rule, escribí una decisión capstone: **el programa concluye. SPY pasivo
+Cuando la stop-rule se disparó, escribí una decisión capstone: **el programa concluye. SPY pasivo
 es el benchmark honesto.** Sin re-tunear un perdedor hasta volverlo ganador, sin abrir una octava familia con la
 esperanza de un golpe de suerte.
 
@@ -172,6 +177,6 @@ De mi propio trabajo en **Trinitrade**:
 
 ---
 
-*Trinitrade es un sistema real y en vivo que diseñé, construí y operé en solitario. Cada número aquí es trazable a
-un Architecture Decision Record fechado. El código sanitizado y la arquitectura viven en el
-[caso de estudio](/es/trinitrade) y el [repositorio público](https://github.com/mizolutions/trinitrade).*
+*Trinitrade es un sistema real que diseñé, construí, operé en solitario, y luego concluí deliberadamente. Cada
+número aquí es trazable a un Architecture Decision Record fechado. El código sanitizado y la arquitectura viven en
+el [caso de estudio](/es/trinitrade) y el [repositorio público](https://github.com/mizolutions/trinitrade).*

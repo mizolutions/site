@@ -11,10 +11,10 @@ Todos los equipos dicen que tienen observabilidad. La mayoría tiene logs. No so
 lo mismo — y la brecha entre ambos es justo donde nacen los incidentes de las
 3 a.m.
 
-Aprendí la diferencia instrumentando **Trinitrade**, un sistema de trading
-algorítmico en vivo donde una señal perdida o un fallo silencioso tienen un
-costo en dólares, medido en tiempo real. Así pasamos de _guardar logs_ a poder
-_hacer preguntas nuevas sobre producción sin desplegar código_.
+Aprendí la diferencia instrumentando **Trinitrade**, entonces un sistema de
+trading algorítmico en vivo, donde una señal perdida o un fallo silencioso
+tienen un costo en dólares, medido en tiempo real. Así pasamos de _guardar logs_
+a poder _hacer preguntas nuevas sobre producción sin desplegar código_.
 
 ## 1. La trampa de los logs-como-observabilidad
 
@@ -33,13 +33,18 @@ lento_, ni _por qué esta orden en concreto_.
 
 En un sistema de trading el camino crítico es el ciclo de vida de la orden:
 `señal → control de riesgo → envío al broker → fill → conciliación`.
-Instrumentamos cada salto con **eventos estructurados**, no texto libre:
+Instrumentamos cada salto con **métricas y eventos estructurados**, no texto
+libre:
 
-- `order_submit_latency_ms` — el número detrás de cada SLO de latencia.
-- `slippage_bps` — medido por fill, con alerta por encima de 30 bps.
-- ratio fill / reject — indicador adelantado de problemas de broker o estrategia.
-- `risk_rejections_total` — el Risk Manager frenando órdenes anómalas.
-- discrepancias de conciliación — que deben ser **0**, siempre.
+- `BrokerCallDuration` — cada envío de orden al broker, cronometrado. Su p95 es
+  el SLO de latencia.
+- slippage en puntos básicos — calculado en cada fill y escrito en el log. Nunca
+  llegó a ser una métrica ni una alerta.
+- `RiskCheckOutcome` — cada decisión del Risk Manager, agrupada por motivo.
+- el embudo de órdenes — aprobadas, enviadas, ejecutadas. Aprobaciones sin
+  envíos son un indicador adelantado de problemas de broker o estrategia.
+- `ReconciliationRuns` — cada pasada que compara el estado del broker con el
+  local. Los fallos deben ser **0**, siempre.
 
 La regla: todo número que pondrías en una alerta tiene que ser una métrica de
 primera clase, y cada línea de log es JSON estructurado con un conjunto de claves
@@ -51,25 +56,32 @@ Errors) a la tarea de Fargate, y tienes una primera versión completa.
 ## 3. De métricas a SLOs y alertas accionables
 
 Las métricas son inertes hasta que tienen un objetivo. Definimos **SLOs**:
-latencia p95 de envío bajo un presupuesto fijo, discrepancias de conciliación
-iguales a cero, ratio señal-a-envío por encima de un umbral. Cada SLO recibe un
-error budget — y, la parte que casi todos saltan, **toda alerta debe ser
-accionable y mapear a un runbook**. Si un page se dispara y el runbook es "busca
-hasta encontrarlo", eso no es una alerta, es una interrupción.
+latencia p95 de envío bajo un presupuesto fijo, cero pasadas de conciliación
+fallidas al día, un latido del runner de estrategias. Los SLOs de disponibilidad
+reciben un error budget; los demás van atados a alarmas — y, la parte que casi
+todos saltan, **toda alerta debe ser accionable y mapear a un runbook**. Si un
+page se dispara y el runbook es "busca hasta encontrarlo", eso no es una alerta,
+es una interrupción.
 
-Matamos más alarmas de las que añadimos. Una alarma de CloudWatch sobre una
-métrica nunca publicada con `treatMissingData: breaching` te paginará para
-siempre sin razón; una alarma de período largo evaluada en fronteras de bucket
-se _quedará_ en rojo mucho después de que arregles la causa. **La higiene de
-alertas es trabajo de observabilidad.**
+Parte de nuestro mejor trabajo con alarmas fue arreglarlas, no añadirlas. Una
+alarma de CloudWatch sobre una métrica nunca publicada con
+`treatMissingData: breaching` te paginará para siempre sin razón; una alarma de
+período largo evaluada en fronteras de bucket se _quedará_ en rojo mucho después
+de que arregles la causa. **La higiene de alertas es trabajo de
+observabilidad.**
 
 ## 4. Cerrar el ciclo — trazas y post-mortems
 
 El último pilar es el tracing. Cuando una orden se porta mal, no quieres hacer
-grep en cinco servicios — quieres la línea de tiempo causal de _esa_ orden a
-través de las tareas de Fargate y el bus de eventos. El tracing distribuido
-convierte "algo estuvo lento" en "la llamada al broker de esta orden tardó 1.8s
-a las 21:30:04".
+grep en cinco servicios — quieres la línea de tiempo causal de _esa_ orden. El
+tracing distribuido convierte "algo estuvo lento" en "la llamada al broker de
+esta orden tardó 1.8s a las 21:30:04".
+
+Trinitrade nunca tuvo tracing distribuido: su camino de órdenes corría dentro
+de un solo servicio. La línea de tiempo de una orden salía de un log de
+auditoría que registra cada cambio de estado (creada, enviada, aceptada,
+ejecutada, rechazada), junto a eventos de log estructurados que llevan el ID de
+la orden.
 
 La instrumentación es también lo que hace que un post-mortem sea **sin culpas y
 útil**: reconstruyes lo que pasó con datos, no con memoria. Y ese es el punto de
