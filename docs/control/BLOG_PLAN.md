@@ -68,7 +68,7 @@
 ### Cluster C — IaC & deployment war stories
 | ID | Working title (EN) | Hook / angle | Source | Status |
 |---|---|---|---|---|
-| C1 | Anything not in IaC will drift: the silent paper→live revert | a deploy reverted prod out-of-band; fix = declarative | ADR-013; live worklog | 🗓️ **queued — goes live Mon 2026-12-14** (`draft:false`; fact-checked 2026-12-08, see §9) |
+| C1 | Anything not in IaC will drift: the silent paper→live revert | a deploy reverted prod out-of-band; fix = declarative | ADR-013; live worklog | 🗓️ **queued — goes live Mon 2026-12-14** (`draft:false`; fact-checked 2026-12-07, see §9) |
 | C2 | Never deploy a stateful service off-hours | the deployment circuit-breaker rollback trap | fargate-spot notes; worklog | **draft+visuals ✅ (EN+ES, 3 diagramas + callout + refs, en review)** |
 | C3 | CodeBuild runs in dash, not bash | the `${PIPESTATUS[0]}` bug that hid every result | codebuild-buildspec notes | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
 | C4 | Killing static AWS keys: keyless CI with GitHub OIDC | short-lived tokens, no secrets in CI | deploy workflow; security | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
@@ -111,7 +111,7 @@
 > Interleaves clusters so the blog reads varied, front-loads the strongest differentiators and broad-appeal
 > pieces, and keeps the signature research series (E) as a recurring monthly anchor. Dates are slots, not commitments.
 >
-> **Restart (2026-12-08).** Weeks 0–1 went live in June 2026 and nothing was queued after that. The queue resumes
+> **Restart (2026-12-07).** Weeks 0–1 went live in June 2026 and nothing was queued after that. The queue resumes
 > at week 2: **C1 on Monday 2026-12-14**, then one slot per Monday in this order (wk 3 = 12-21, wk 4 = 12-28,
 > wk 5 = 2027-01-04, …). A post takes its slot only after the pre-publication review in §9.
 
@@ -201,7 +201,7 @@ goes out (brand rule: IA propone, humano dispone).
 2. (Phase 1) Buttondown approved → enable RSS-to-email add-on.
 3. (Phase 2) Create LinkedIn Page + X, pick scheduler, connect OAuth.
 
-## 9. Pre-publication review (added 2026-12-08)
+## 9. Pre-publication review (added 2026-12-07)
 
 > The drafts were written in June 2026, in the present tense of a system that was still deployed. Since then the
 > project was concluded, its infrastructure was deleted, and a post-closure audit corrected several public claims
@@ -220,7 +220,7 @@ goes out (brand rule: IA propone, humano dispone).
 5. **Build.** `astro check` 0/0/0 and a production build with `TZ=UTC` (Vercel builds in UTC; a local build in
    another timezone prints post dates one day early).
 
-**Findings from the first pass (2026-12-08):**
+**Findings from the first pass (2026-12-07):**
 
 | Post | Finding | State |
 |---|---|---|
