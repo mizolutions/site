@@ -1,7 +1,7 @@
 ---
 title: "A traffic-light incident wall in Grafana, for $0"
 description: 'One screen that answers "is anything on fire right now?" at a glance — green, orange, red — built with zero new infrastructure, zero plugins, and zero app instrumentation. Just JSON in git.'
-pubDate: 2026-10-20
+pubDate: 2027-05-03
 lang: 'en'
 draft: true
 tags: ['sre', 'observability', 'grafana', 'cloudwatch', 'aws']

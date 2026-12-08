@@ -1,7 +1,7 @@
 ---
 title: "Escalar un sistema de trading a cero por las noches y fines de semana"
 description: 'Un sistema que solo funciona en horario de mercado no tiene por qué correr 24/7. Un scheduler que escala el cómputo y la base de datos a cero fuera de horario fue la mayor palanca de mi factura cloud — y tiene que ser él quien controle el interruptor, no tú.'
-pubDate: 2026-11-10
+pubDate: 2027-01-11
 lang: 'es'
 draft: true
 tags: ['finops', 'aws', 'coste', 'ecs', 'rds']

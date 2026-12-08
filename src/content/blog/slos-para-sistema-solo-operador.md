@@ -1,7 +1,7 @@
 ---
 title: "SLOs para un sistema que solo tú operas"
 description: 'Los objetivos de nivel de servicio no son solo ceremonia empresarial. Incluso para un sistema con exactamente un operador y un usuario, un puñado de objetivos medibles convierte el "parece que va bien" en una herramienta de decisión para desplegar, alertar e invertir.'
-pubDate: 2026-10-27
+pubDate: 2027-06-14
 lang: 'es'
 draft: true
 tags: ['sre', 'observabilidad', 'slo', 'fiabilidad', 'aws']

@@ -1,7 +1,7 @@
 ---
 title: "The alert that fired but never arrived"
 description: 'Your alarm did its job perfectly — and you still never found out, because the notification died on the way to your phone. The alarm firing and the alert arriving are two different reliability problems.'
-pubDate: 2026-10-13
+pubDate: 2027-03-22
 lang: 'en'
 draft: true
 tags: ['sre', 'observability', 'alerting', 'reliability', 'aws']

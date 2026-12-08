@@ -1,7 +1,7 @@
 ---
 title: "The $0 control test: when a t = 5.7 'edge' is just beta"
 description: 'I found a five-sigma trading signal and threw it away. A free, market-neutral control test showed the "edge" was market beta in disguise — not harvestable alpha. Here is the decomposition that saved me from paying for it.'
-pubDate: 2026-07-21
+pubDate: 2027-03-15
 lang: 'en'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'statistics', 'engineering-discipline']

@@ -1,7 +1,7 @@
 ---
 title: "Una 'Torre de Control' para operadores en solitario"
 description: 'Un operador en solitario lleva todos los sombreros a la vez — y descuida en silencio dominios enteros mientras apaga el fuego más ruidoso. Una capa de gobernanza ligera, un único tablero tipo semáforo a través de todos tus dominios, lo arregla sin volverse burocracia.'
-pubDate: 2027-01-26
+pubDate: 2027-07-12
 lang: 'es'
 draft: true
 tags: ['liderazgo', 'proceso', 'gobernanza', 'solitario', 'operaciones']

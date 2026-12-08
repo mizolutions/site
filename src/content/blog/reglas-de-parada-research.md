@@ -1,7 +1,7 @@
 ---
 title: 'Stop-rules: por qué concluir un programa de research es un éxito'
 description: 'La parte más difícil de un programa de research no es un modelo — es escribir la frase "paramos ahora". Una stop-rule pre-comprometida es lo que impide que el trabajo pre-registrado se vuelva p-hacking en silencio.'
-pubDate: 2026-07-28
+pubDate: 2027-04-12
 lang: 'es'
 draft: true
 tags: ['quant', 'research', 'engineering-discipline', 'statistics', 'decision-making']

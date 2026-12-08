@@ -1,7 +1,7 @@
 ---
 title: "SLOs for a system only you operate"
 description: 'Service level objectives are not just enterprise ceremony. Even for a system with exactly one operator and one user, a handful of measurable targets turn "it feels fine" into a decision tool for shipping, alerting, and investing.'
-pubDate: 2026-10-27
+pubDate: 2027-06-14
 lang: 'en'
 draft: true
 tags: ['sre', 'observability', 'slo', 'reliability', 'aws']

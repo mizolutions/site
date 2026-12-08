@@ -1,7 +1,7 @@
 ---
 title: 'A bias-confirmation toolkit for thin backtest "wins"'
 description: 'Your strategy beats the benchmark by a hair. Before you believe it, run these four cheap, decisive controls — equal-weight, ablation, bootstrap, and a beta hedge — that separate a real edge from a flattering artifact.'
-pubDate: 2026-08-04
+pubDate: 2027-05-10
 lang: 'en'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'statistics', 'engineering-discipline']

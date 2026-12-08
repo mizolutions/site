@@ -1,7 +1,7 @@
 ---
 title: "When CI is your biggest cloud bill"
 description: 'Once you scale the production system to zero off-hours, the thing that quietly becomes your largest line item is the one that runs all the time: continuous integration. Here is how the CI runner became cost item number one, and how to tame it.'
-pubDate: 2026-12-01
+pubDate: 2027-06-21
 lang: 'en'
 draft: true
 tags: ['finops', 'aws', 'cost', 'ci', 'codebuild']

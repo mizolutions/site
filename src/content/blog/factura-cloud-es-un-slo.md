@@ -1,7 +1,7 @@
 ---
 title: "Tu factura cloud mensual es un SLO"
 description: 'La mayoría trata la factura cloud como una sorpresa mensual que temer. Trátala en cambio como cualquier otro objetivo de nivel de servicio — un objetivo, una métrica, una alarma — y un coste desbocado se vuelve una señal temprana de que algo está roto, no un susto a fin de mes.'
-pubDate: 2026-11-17
+pubDate: 2027-03-01
 lang: 'es'
 draft: true
 tags: ['finops', 'aws', 'coste', 'observabilidad', 'slo']

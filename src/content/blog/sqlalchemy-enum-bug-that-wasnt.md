@@ -1,7 +1,7 @@
 ---
 title: "The SQLAlchemy enum bug that wasn't"
 description: 'I was sure I had found a Postgres enum case-mismatch bug: raw SQL returned uppercase names, my ORM filters used lowercase values. I almost shipped a fix. The bug was an artifact of how I was investigating it — a lesson in debugging at the wrong layer.'
-pubDate: 2027-01-05
+pubDate: 2027-07-05
 lang: 'en'
 draft: true
 tags: ['data', 'sqlalchemy', 'postgres', 'debugging', 'orm']

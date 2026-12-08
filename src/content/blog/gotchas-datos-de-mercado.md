@@ -1,7 +1,7 @@
 ---
 title: "Los datos malos no rompen tu backtest — te mienten"
 description: 'Gotchas de datos en barras diarias de vendor: por qué los feeds gratis tienen huecos, por qué los precios sin ajustar fingen crashes del 95%, por qué incluso los ajustados se saltan los spin-offs, y el guard de integridad de una línea que lo atrapa todo.'
-pubDate: 2026-08-11
+pubDate: 2027-06-07
 lang: 'es'
 draft: true
 tags: ['quant', 'data-quality', 'backtesting', 'data-engineering', 'finance']

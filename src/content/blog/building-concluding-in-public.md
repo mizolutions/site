@@ -1,7 +1,7 @@
 ---
 title: "Building (and concluding) a project in public, honestly"
 description: 'The honest arc of a solo project: build something genuinely good, discover the core thesis does not work, and then do the hard thing — conclude it deliberately instead of letting it drift. Knowing how to stop, and saying so in public, is a senior skill.'
-pubDate: 2027-02-09
+pubDate: 2027-08-02
 lang: 'en'
 draft: true
 tags: ['leadership', 'career', 'honesty', 'reflection', 'engineering']

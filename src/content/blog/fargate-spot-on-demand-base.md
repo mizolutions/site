@@ -1,7 +1,7 @@
 ---
 title: "Fargate Spot plus an on-demand base: the trade-off as code"
 description: 'Spot capacity is ~70% cheaper and can be reclaimed at any moment. A capacity-provider strategy lets you encode the cost-versus-availability trade-off directly in infrastructure code: a guaranteed base, with the cheap stuff on top.'
-pubDate: 2026-11-24
+pubDate: 2027-04-19
 lang: 'en'
 draft: true
 tags: ['finops', 'aws', 'cost', 'ecs', 'fargate']

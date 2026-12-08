@@ -1,7 +1,7 @@
 ---
 title: "Que no me paginen a las 3 a.m. por un sistema apagado a propósito"
 description: 'La forma más rápida de que on-call ignore las alertas es paginarlo por no-problemas. Cómo las alarmas compuestas y el gating fuera-de-horario evitan que un sistema apagado a propósito grite "que viene el lobo" cada noche.'
-pubDate: 2026-10-06
+pubDate: 2027-02-08
 lang: 'es'
 draft: true
 tags: ['sre', 'observability', 'alerting', 'cloud', 'aws']

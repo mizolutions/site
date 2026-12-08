@@ -1,7 +1,7 @@
 ---
 title: "Bad data silently produces confident-but-wrong results"
 description: 'Bad market data rarely crashes anything. It does something worse: it feeds your backtest a believable number that is completely wrong. A split-day looks like a 95% crash, a spin-off like a 71% one — and your strategy learns from garbage. Here is the integrity guard that catches it.'
-pubDate: 2026-12-15
+pubDate: 2027-05-31
 lang: 'en'
 draft: true
 tags: ['data', 'data-quality', 'backtesting', 'research', 'integrity']

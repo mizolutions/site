@@ -1,7 +1,7 @@
 ---
 title: 'AWS CLI and CloudFormation footguns that cost me an hour each'
 description: 'The worst AWS errors are not the loud ones — they are the tiny, specific gotchas: empty is not unset, a field that is ASCII-only, a file:// that resolves on the wrong host, and a clean dry-run that still rolls back.'
-pubDate: 2026-09-22
+pubDate: 2027-06-28
 lang: 'en'
 draft: true
 tags: ['devops', 'aws', 'cloudformation', 'cli', 'incident']

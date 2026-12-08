@@ -1,7 +1,7 @@
 ---
 title: "Fargate Spot más una base on-demand: el trade-off como código"
 description: 'La capacidad Spot es ~70% más barata y puede ser reclamada en cualquier momento. Una estrategia de capacity provider te deja codificar el trade-off coste-contra-disponibilidad directamente en el código de infraestructura: una base garantizada, con lo barato encima.'
-pubDate: 2026-11-24
+pubDate: 2027-04-19
 lang: 'es'
 draft: true
 tags: ['finops', 'aws', 'coste', 'ecs', 'fargate']

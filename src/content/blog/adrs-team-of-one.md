@@ -1,7 +1,7 @@
 ---
 title: "Architecture Decision Records for a team of one"
 description: 'ADRs are pitched as a tool for teams — capture why a decision was made so colleagues understand. But the most valuable colleague an ADR serves is your future self, who will have forgotten every reason. Here is how lightweight ADRs paid off for a solo project.'
-pubDate: 2027-01-19
+pubDate: 2027-03-29
 lang: 'en'
 draft: true
 tags: ['leadership', 'architecture', 'documentation', 'process', 'adr']

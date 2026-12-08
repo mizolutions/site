@@ -1,7 +1,7 @@
 ---
 title: "Health checks that don't lie: liveness, readiness, and the one-second rule"
 description: 'A single /health endpoint is the wrong tool. Why conflating liveness and readiness causes restart storms and routes traffic into the void — and why every dependency check needs a 1-second timeout.'
-pubDate: 2026-09-29
+pubDate: 2027-01-04
 lang: 'en'
 draft: true
 tags: ['sre', 'observability', 'reliability', 'cloud', 'fastapi']

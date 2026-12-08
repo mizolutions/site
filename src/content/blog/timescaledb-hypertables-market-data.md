@@ -1,7 +1,7 @@
 ---
 title: "Why TimescaleDB hypertables for market data"
 description: 'Market data is time-series, but it also has to JOIN cleanly to orders, positions, and strategies. The choice between plain Postgres, a NoSQL store, and TimescaleDB comes down to one question: do you want one database or two?'
-pubDate: 2026-12-08
+pubDate: 2027-02-01
 lang: 'en'
 draft: true
 tags: ['data', 'database', 'timescaledb', 'postgres', 'architecture']

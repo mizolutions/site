@@ -1,7 +1,7 @@
 ---
 title: 'Deuda en cascada: cuando un pipeline rojo esconde ocho problemas'
 description: 'Un pipeline de CI que lleva semanas en rojo no es un bug — es una pila de bugs escondidos detrás del primero. Por qué fail-fast oculta la deuda aguas abajo, y cómo sacar todo el backlog de una vez en vez de un PR doloroso a la vez.'
-pubDate: 2026-09-15
+pubDate: 2027-05-17
 lang: 'es'
 draft: true
 tags: ['devops', 'ci-cd', 'engineering-discipline', 'technical-debt']

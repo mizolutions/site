@@ -1,7 +1,7 @@
 ---
 title: "Cuando CI es tu mayor factura cloud"
 description: 'Una vez escalas el sistema de producción a cero fuera de horario, lo que silenciosamente se vuelve tu mayor línea de gasto es lo que corre todo el tiempo: la integración continua. Aquí va cómo el runner de CI se convirtió en el gasto número uno, y cómo domarlo.'
-pubDate: 2026-12-01
+pubDate: 2027-06-21
 lang: 'es'
 draft: true
 tags: ['finops', 'aws', 'coste', 'ci', 'codebuild']

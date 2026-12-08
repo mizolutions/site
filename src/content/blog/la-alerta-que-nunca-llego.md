@@ -1,7 +1,7 @@
 ---
 title: "La alerta que se disparó pero nunca llegó"
 description: 'Tu alarma hizo su trabajo a la perfección — y aun así nunca te enteraste, porque la notificación murió de camino a tu teléfono. Que la alarma se dispare y que la alerta llegue son dos problemas de fiabilidad distintos.'
-pubDate: 2026-10-13
+pubDate: 2027-03-22
 lang: 'es'
 draft: true
 tags: ['sre', 'observabilidad', 'alertas', 'fiabilidad', 'aws']

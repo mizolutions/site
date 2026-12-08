@@ -1,7 +1,7 @@
 ---
 title: 'Cascade debt: when one red pipeline is hiding eight problems'
 description: 'A CI pipeline that has been red for weeks is not one bug — it is a stack of bugs hiding behind the first one. Why fail-fast conceals downstream debt, and how to surface the whole backlog at once instead of one painful PR at a time.'
-pubDate: 2026-09-15
+pubDate: 2027-05-17
 lang: 'en'
 draft: true
 tags: ['devops', 'ci-cd', 'engineering-discipline', 'technical-debt']

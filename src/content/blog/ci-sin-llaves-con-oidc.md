@@ -1,7 +1,7 @@
 ---
 title: 'CI sin llaves: mata tus access keys estáticas de AWS con GitHub OIDC'
 description: 'La mejor credencial cloud es la que no existe. Cómo despliego a AWS desde CI con cero llaves de larga vida — usando tokens OIDC de corta vida — y la única línea de la trust policy que lo hace o lo rompe.'
-pubDate: 2026-09-08
+pubDate: 2027-02-22
 lang: 'es'
 draft: true
 tags: ['devops', 'security', 'aws', 'ci-cd', 'oidc']

@@ -1,7 +1,7 @@
 ---
 title: 'CodeBuild runs in dash, not bash: the bashism that failed every build'
 description: 'Every one of my CI builds failed on a single line — and it had nothing to do with my code. A bash-only construct in a shell that is not bash turned a passing check into a red build, and masked the real result for days.'
-pubDate: 2026-09-01
+pubDate: 2027-01-25
 lang: 'en'
 draft: true
 tags: ['devops', 'ci-cd', 'aws', 'bash', 'incident']

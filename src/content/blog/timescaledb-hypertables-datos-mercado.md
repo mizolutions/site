@@ -1,7 +1,7 @@
 ---
 title: "Por qué hypertables de TimescaleDB para datos de mercado"
 description: 'Los datos de mercado son series temporales, pero también tienen que hacer JOIN limpio con órdenes, posiciones y estrategias. La elección entre Postgres puro, un store NoSQL y TimescaleDB se reduce a una pregunta: ¿quieres una base de datos o dos?'
-pubDate: 2026-12-08
+pubDate: 2027-02-01
 lang: 'es'
 draft: true
 tags: ['data', 'database', 'timescaledb', 'postgres', 'arquitectura']

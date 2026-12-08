@@ -1,7 +1,7 @@
 ---
 title: "Un muro de incidentes tipo semáforo en Grafana, por $0"
 description: 'Una sola pantalla que responde "¿hay algo ardiendo ahora mismo?" de un vistazo — verde, naranja, rojo — construida con cero infraestructura nueva, cero plugins y cero instrumentación de la app. Solo JSON en git.'
-pubDate: 2026-10-20
+pubDate: 2027-05-03
 lang: 'es'
 draft: true
 tags: ['sre', 'observabilidad', 'grafana', 'cloudwatch', 'aws']

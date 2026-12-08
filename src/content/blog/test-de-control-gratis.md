@@ -1,7 +1,7 @@
 ---
 title: "El test de control de $0: cuando un 'edge' de t = 5.7 es solo beta"
 description: 'Encontré una señal de trading de cinco sigma y la tiré. Un test de control market-neutral gratis mostró que el "edge" era beta de mercado disfrazada — no alpha cosechable. Esta es la descomposición que me salvó de pagar por él.'
-pubDate: 2026-07-21
+pubDate: 2027-03-15
 lang: 'es'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'statistics', 'engineering-discipline']

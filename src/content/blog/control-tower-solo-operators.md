@@ -1,7 +1,7 @@
 ---
 title: "A 'Control Tower' for solo operators"
 description: 'A solo operator wears every hat at once — and quietly neglects whole domains while firefighting the loudest one. A lightweight governance layer, a single traffic-light board across all your domains, fixes that without becoming bureaucracy.'
-pubDate: 2027-01-26
+pubDate: 2027-07-12
 lang: 'en'
 draft: true
 tags: ['leadership', 'process', 'governance', 'solo', 'operations']

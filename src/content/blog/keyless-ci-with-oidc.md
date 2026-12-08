@@ -1,7 +1,7 @@
 ---
 title: 'Keyless CI: kill your static AWS keys with GitHub OIDC'
 description: 'The best cloud credential is the one that does not exist. How I deploy to AWS from CI with zero long-lived keys — using short-lived OIDC tokens — and the one trust-policy line that makes or breaks it.'
-pubDate: 2026-09-08
+pubDate: 2027-02-22
 lang: 'en'
 draft: true
 tags: ['devops', 'security', 'aws', 'ci-cd', 'oidc']

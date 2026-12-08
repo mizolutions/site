@@ -1,7 +1,7 @@
 ---
 title: 'Footguns de AWS CLI y CloudFormation que me costaron una hora cada uno'
 description: 'Los peores errores de AWS no son los ruidosos — son los gotchas diminutos y específicos: vacío no es ausente, un campo solo-ASCII, un file:// que resuelve en el host equivocado, y un dry-run limpio que igual hace rollback.'
-pubDate: 2026-09-22
+pubDate: 2027-06-28
 lang: 'es'
 draft: true
 tags: ['devops', 'aws', 'cloudformation', 'cli', 'incident']

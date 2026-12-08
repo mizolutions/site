@@ -1,7 +1,7 @@
 ---
 title: 'Survivorship bias is sneakier than you think'
 description: 'A cross-sectional momentum strategy passed every test — until I rebuilt it on survivorship-free data and the edge vanished. A field guide to the bias everyone "knows about" and still falls for.'
-pubDate: 2026-07-14
+pubDate: 2027-02-15
 lang: 'en'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'statistics', 'data-quality']

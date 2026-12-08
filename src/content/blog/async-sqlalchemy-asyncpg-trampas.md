@@ -1,7 +1,7 @@
 ---
 title: "Async SQLAlchemy con asyncpg: patrones y trampas"
 description: 'Async SQLAlchemy corre de maravilla en producción, donde un event loop vive para siempre. Los bordes afilados solo aparecen en los tests, donde FastAPI y pytest crean loops constantemente — y una caché atada a un loop muerto se cuelga para siempre sin traza útil.'
-pubDate: 2027-01-12
+pubDate: 2027-07-26
 lang: 'es'
 draft: true
 tags: ['data', 'sqlalchemy', 'asyncio', 'fastapi', 'testing']

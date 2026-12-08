@@ -1,7 +1,7 @@
 ---
 title: "Scaling a trading system to zero on nights and weekends"
 description: 'A system that only works during market hours has no business running 24/7. A scheduler that scales compute and the database to zero off-hours was the single biggest lever on my cloud bill — and it has to own the on/off switch, not you.'
-pubDate: 2026-11-10
+pubDate: 2027-01-11
 lang: 'en'
 draft: true
 tags: ['finops', 'aws', 'cost', 'ecs', 'rds']

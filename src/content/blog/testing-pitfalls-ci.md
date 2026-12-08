@@ -1,7 +1,7 @@
 ---
 title: "Testing pitfalls that only bite in CI"
 description: 'Some bugs pass every time on your machine and fail only in CI. The cause is almost always the same: hidden shared state plus a different execution order. Settings singletons, module-level locks, and random-order flakes — and how to reproduce them before they embarrass you.'
-pubDate: 2027-02-02
+pubDate: 2027-05-24
 lang: 'en'
 draft: true
 tags: ['testing', 'ci', 'python', 'pytest', 'debugging']

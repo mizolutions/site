@@ -1,7 +1,7 @@
 ---
 title: "Async SQLAlchemy with asyncpg: patterns and pitfalls"
 description: 'Async SQLAlchemy runs beautifully in production, where one event loop lives forever. The sharp edges only appear in tests, where FastAPI and pytest spin up loops constantly — and a cache bound to a dead loop hangs forever with no useful trace.'
-pubDate: 2027-01-12
+pubDate: 2027-07-26
 lang: 'en'
 draft: true
 tags: ['data', 'sqlalchemy', 'asyncio', 'fastapi', 'testing']

@@ -1,7 +1,7 @@
 ---
 title: "Idempotent order submission without a distributed lock"
 description: 'Submitting the same order twice means a double position and real money lost. The textbook answer is a distributed lock across replicas. The simpler answer, for a single-user system, is to run one replica on purpose — and let an in-process lock do the job.'
-pubDate: 2026-12-29
+pubDate: 2027-04-26
 lang: 'en'
 draft: true
 tags: ['data', 'concurrency', 'architecture', 'reliability', 'design']

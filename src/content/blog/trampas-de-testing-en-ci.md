@@ -1,7 +1,7 @@
 ---
 title: "Trampas de testing que solo muerden en CI"
 description: 'Algunos bugs pasan siempre en tu máquina y fallan solo en CI. La causa es casi siempre la misma: estado compartido oculto más un orden de ejecución distinto. Singletons de configuración, locks a nivel de módulo y flakes de orden aleatorio — y cómo reproducirlos antes de que te avergüencen.'
-pubDate: 2027-02-02
+pubDate: 2027-05-24
 lang: 'es'
 draft: true
 tags: ['testing', 'ci', 'python', 'pytest', 'depuracion']

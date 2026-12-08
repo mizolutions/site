@@ -1,7 +1,7 @@
 ---
 title: "Your monthly cloud bill is an SLO"
 description: 'Most teams treat the cloud bill as a monthly surprise to dread. Treat it instead like any other service level objective — a target, a metric, an alarm — and a runaway cost becomes an early signal that something is broken, not a month-end shock.'
-pubDate: 2026-11-17
+pubDate: 2027-03-01
 lang: 'en'
 draft: true
 tags: ['finops', 'aws', 'cost', 'observability', 'slo']

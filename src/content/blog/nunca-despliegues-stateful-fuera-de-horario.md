@@ -1,7 +1,7 @@
 ---
 title: 'Nunca despliegues un servicio stateful fuera de horario: la trampa del circuit-breaker'
 description: 'Envié un cambio de config de una línea con la base de datos dormida. El despliegue se revirtió solo — correctamente — y me enseñó que "desplegar a cualquier hora" es mentira para servicios stateful.'
-pubDate: 2026-08-25
+pubDate: 2027-04-05
 lang: 'es'
 draft: true
 tags: ['devops', 'aws', 'ecs', 'sre', 'incident']

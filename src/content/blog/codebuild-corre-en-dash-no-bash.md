@@ -1,7 +1,7 @@
 ---
 title: 'CodeBuild corre en dash, no en bash: el bashism que fallaba cada build'
 description: 'Cada build de mi CI fallaba en una sola línea — y no tenía nada que ver con mi código. Un constructo solo-de-bash en un shell que no es bash convertía un check que pasaba en un build en rojo, y enmascaró el resultado real durante días.'
-pubDate: 2026-09-01
+pubDate: 2027-01-25
 lang: 'es'
 draft: true
 tags: ['devops', 'ci-cd', 'aws', 'bash', 'incident']

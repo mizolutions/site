@@ -1,7 +1,7 @@
 ---
 title: 'Un toolkit de confirmación de sesgo para "wins" finos de backtest'
 description: 'Tu estrategia le gana al benchmark por un pelo. Antes de creértelo, corre estos cuatro controles baratos y decisivos — equal-weight, ablación, bootstrap y cobertura de beta — que separan un edge real de un artefacto halagador.'
-pubDate: 2026-08-04
+pubDate: 2027-05-10
 lang: 'es'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'statistics', 'engineering-discipline']

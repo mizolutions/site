@@ -1,7 +1,7 @@
 ---
 title: "Bad data doesn't crash your backtest — it lies to you"
 description: 'Data gotchas in vendor daily bars: why free feeds have holes, why unadjusted prices fake 95% crashes, why even adjusted prices miss spin-offs, and the one-line integrity guard that catches all of it.'
-pubDate: 2026-08-11
+pubDate: 2027-06-07
 lang: 'en'
 draft: true
 tags: ['quant', 'data-quality', 'backtesting', 'data-engineering', 'finance']

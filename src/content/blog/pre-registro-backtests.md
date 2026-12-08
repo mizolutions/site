@@ -1,7 +1,7 @@
 ---
 title: 'Pre-registro de backtests: cómo no engañarte a ti mismo'
 description: 'A un backtest siempre se le puede sacar una confesión. Congelar la hipótesis en git antes de correrla es la defensa más barata contra el autoengaño.'
-pubDate: 2026-07-07
+pubDate: 2027-01-18
 lang: 'es'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'engineering-discipline', 'statistics']

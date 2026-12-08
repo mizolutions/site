@@ -1,7 +1,7 @@
 ---
 title: 'Pre-registration for backtests: how to not fool yourself'
 description: 'A backtest can always be tortured into a confession. Freezing the hypothesis in git before you run it is the cheapest defense against fooling yourself.'
-pubDate: 2026-07-07
+pubDate: 2027-01-18
 lang: 'en'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'engineering-discipline', 'statistics']

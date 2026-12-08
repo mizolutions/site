@@ -1,7 +1,7 @@
 ---
 title: "Trampas de las alarmas de CloudWatch que aprendí a las malas"
 description: 'Una alarma que se dispara para siempre, un stream de métrica silenciosamente vacío, una expresión SEARCH rechazada y un detector mensual imposible de construir. Cinco trampas de las alarmas de CloudWatch y cómo evitar cada una.'
-pubDate: 2026-11-03
+pubDate: 2027-07-19
 lang: 'es'
 draft: true
 tags: ['sre', 'observabilidad', 'cloudwatch', 'aws', 'alertas']

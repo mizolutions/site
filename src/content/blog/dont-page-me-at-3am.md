@@ -1,7 +1,7 @@
 ---
 title: "Don't page me at 3 a.m. for a system that's off on purpose"
 description: 'The fastest way to make on-call ignore alerts is to page them for non-problems. How composite alarms and off-hours gating stop a deliberately-stopped system from crying wolf every single night.'
-pubDate: 2026-10-06
+pubDate: 2027-02-08
 lang: 'en'
 draft: true
 tags: ['sre', 'observability', 'alerting', 'cloud', 'aws']

@@ -1,7 +1,7 @@
 ---
 title: "CloudWatch alarm pitfalls I learned the hard way"
 description: 'An alarm that fires forever, a metric stream that is silently empty, a SEARCH expression that is rejected, and a monthly detector that is impossible to build. Five CloudWatch alarm traps and how to avoid each.'
-pubDate: 2026-11-03
+pubDate: 2027-07-19
 lang: 'en'
 draft: true
 tags: ['sre', 'observability', 'cloudwatch', 'aws', 'alerting']

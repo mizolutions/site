@@ -1,7 +1,7 @@
 ---
 title: "El bug de enum en SQLAlchemy que no existía"
 description: 'Estaba seguro de haber encontrado un bug de discrepancia de mayúsculas en enums de Postgres: el SQL crudo devolvía nombres en mayúsculas, mis filtros del ORM usaban valores en minúsculas. Casi envié un arreglo. El bug era un artefacto de cómo lo estaba investigando — una lección sobre depurar en la capa equivocada.'
-pubDate: 2027-01-05
+pubDate: 2027-07-05
 lang: 'es'
 draft: true
 tags: ['data', 'sqlalchemy', 'postgres', 'depuracion', 'orm']

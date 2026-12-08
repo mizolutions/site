@@ -1,7 +1,7 @@
 ---
 title: 'Stop-rules: why concluding a research program is a success'
 description: 'The hardest part of a research program is not a model — it is writing the sentence "we stop now." A pre-committed stop-rule is what keeps pre-registered work from quietly becoming p-hacking.'
-pubDate: 2026-07-28
+pubDate: 2027-04-12
 lang: 'en'
 draft: true
 tags: ['quant', 'research', 'engineering-discipline', 'statistics', 'decision-making']

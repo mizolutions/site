@@ -1,7 +1,7 @@
 ---
 title: "Health checks que no mienten: liveness, readiness y la regla de un segundo"
 description: 'Un solo endpoint /health es la herramienta equivocada. Por qué confundir liveness y readiness causa tormentas de reinicios y enruta tráfico al vacío — y por qué cada check de dependencia necesita un timeout de 1 segundo.'
-pubDate: 2026-09-29
+pubDate: 2027-01-04
 lang: 'es'
 draft: true
 tags: ['sre', 'observability', 'reliability', 'cloud', 'fastapi']

@@ -1,7 +1,7 @@
 ---
 title: 'Never deploy a stateful service off-hours: the circuit-breaker rollback trap'
 description: 'I shipped a one-line config change while my database was asleep. The deployment rolled itself back — correctly — and taught me that "deploy any time" is a lie for stateful services.'
-pubDate: 2026-08-25
+pubDate: 2027-04-05
 lang: 'en'
 draft: true
 tags: ['devops', 'aws', 'ecs', 'sre', 'incident']

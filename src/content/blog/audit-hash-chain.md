@@ -1,7 +1,7 @@
 ---
 title: "Tamper-evident audit logs with a hash-chain (append-only still needs a lock)"
 description: 'A hash-chain makes an audit log tamper-evident: change one past row and every row after it breaks. But the chaining quietly turns each "append" into a read-modify-write — so an append-only table can still corrupt itself under concurrency without a lock.'
-pubDate: 2026-12-22
+pubDate: 2027-03-08
 lang: 'en'
 draft: true
 tags: ['data', 'audit', 'security', 'concurrency', 'integrity']

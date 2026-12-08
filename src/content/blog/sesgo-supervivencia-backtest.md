@@ -1,7 +1,7 @@
 ---
 title: 'El sesgo de supervivencia es más astuto de lo que crees'
 description: 'Una estrategia de momentum transversal pasó todos los tests — hasta que la reconstruí con datos sin sesgo de supervivencia y el edge se esfumó. Guía de campo del sesgo que todos "conocen" y aun así los engaña.'
-pubDate: 2026-07-14
+pubDate: 2027-02-15
 lang: 'es'
 draft: true
 tags: ['quant', 'research', 'backtesting', 'statistics', 'data-quality']

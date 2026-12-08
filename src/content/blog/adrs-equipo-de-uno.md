@@ -1,7 +1,7 @@
 ---
 title: "Architecture Decision Records para un equipo de uno"
 description: 'Los ADR se venden como una herramienta para equipos — capturar por qué se tomó una decisión para que los colegas la entiendan. Pero el colega más valioso al que sirve un ADR es tu yo futuro, que habrá olvidado cada razón. Aquí va cómo los ADR ligeros rindieron en un proyecto en solitario.'
-pubDate: 2027-01-19
+pubDate: 2027-03-29
 lang: 'es'
 draft: true
 tags: ['liderazgo', 'arquitectura', 'documentacion', 'proceso', 'adr']

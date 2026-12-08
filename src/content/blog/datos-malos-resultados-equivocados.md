@@ -1,7 +1,7 @@
 ---
 title: "Los datos malos producen resultados seguros-pero-equivocados en silencio"
 description: 'Los datos de mercado malos rara vez rompen nada. Hacen algo peor: alimentan tu backtest con un número creíble que está completamente equivocado. Un día de split parece una caída del 95%, un spin-off una del 71% — y tu estrategia aprende de basura. Aquí va el guard de integridad que lo caza.'
-pubDate: 2026-12-15
+pubDate: 2027-05-31
 lang: 'es'
 draft: true
 tags: ['data', 'calidad-datos', 'backtesting', 'research', 'integridad']

@@ -1,7 +1,7 @@
 ---
 title: "Construir (y concluir) un proyecto en público, con honestidad"
 description: 'El arco honesto de un proyecto en solitario: construir algo genuinamente bueno, descubrir que la tesis central no funciona, y luego hacer lo difícil — concluirlo deliberadamente en vez de dejarlo derivar. Saber parar, y decirlo en público, es una habilidad senior.'
-pubDate: 2027-02-09
+pubDate: 2027-08-02
 lang: 'es'
 draft: true
 tags: ['liderazgo', 'carrera', 'honestidad', 'reflexion', 'ingenieria']

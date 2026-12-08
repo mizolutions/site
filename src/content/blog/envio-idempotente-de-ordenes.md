@@ -1,7 +1,7 @@
 ---
 title: "Envío idempotente de órdenes sin un lock distribuido"
 description: 'Enviar la misma orden dos veces significa una posición doble y dinero real perdido. La respuesta de manual es un lock distribuido entre réplicas. La respuesta más simple, para un sistema de un solo usuario, es correr una réplica a propósito — y dejar que un lock en-proceso haga el trabajo.'
-pubDate: 2026-12-29
+pubDate: 2027-04-26
 lang: 'es'
 draft: true
 tags: ['data', 'concurrencia', 'arquitectura', 'fiabilidad', 'diseño']

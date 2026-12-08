@@ -1,7 +1,7 @@
 ---
 title: "Logs de auditoría a prueba de manipulación con un hash-chain (append-only aún necesita un lock)"
 description: 'Un hash-chain hace un log de auditoría a prueba de manipulación: cambia una fila pasada y toda fila posterior se rompe. Pero el encadenamiento convierte silenciosamente cada "append" en un read-modify-write — así que una tabla append-only aún puede corromperse a sí misma bajo concurrencia sin un lock.'
-pubDate: 2026-12-22
+pubDate: 2027-03-08
 lang: 'es'
 draft: true
 tags: ['data', 'auditoria', 'seguridad', 'concurrencia', 'integridad']
