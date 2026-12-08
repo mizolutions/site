@@ -2,6 +2,7 @@
 title: 'From storing logs to real observability'
 description: 'How instrumenting a critical algorithmic trading system turns log soup into questions you can actually answer in production.'
 pubDate: 2026-06-16
+newsletterDate: 2026-12-14
 lang: 'en'
 draft: false
 tags: ['observability', 'sre', 'cloud', 'trading']
