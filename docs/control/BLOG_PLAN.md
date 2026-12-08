@@ -49,7 +49,7 @@
 ### Cluster A — SRE & Observability
 | ID | Working title (EN) | Hook / angle | Source | Status |
 |---|---|---|---|---|
-| A0 | From storing logs to real observability | logs ≠ observability; questions you can answer in prod | observability worklogs | ✅ **published** |
+| A0 | From storing logs to real observability | logs ≠ observability; questions you can answer in prod | observability worklogs | ✅ **published** (2026-06-16) · 📧 emailed Mon 2026-12-14 (corrected 2026-12-08, see §9) |
 | A1 | Health checks that don't lie: liveness vs readiness (and the 1-second rule) | every probe needs its own timeout or it hangs the fleet | health-endpoint design; `src/main.py` | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
 | A2 | Don't page me at 3 a.m. for a system that's off | composite alarms + off-hours gating to kill false pages | ADR-008; cloudwatch-alarm notes | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
 | A3 | The alert that fired but never arrived | notification fan-out as its own failure surface | ADR-009; SNS_NOTIFICATIONS_ARCHITECTURE | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
@@ -68,7 +68,7 @@
 ### Cluster C — IaC & deployment war stories
 | ID | Working title (EN) | Hook / angle | Source | Status |
 |---|---|---|---|---|
-| C1 | Anything not in IaC will drift: the silent paper→live revert | a deploy reverted prod out-of-band; fix = declarative | ADR-013; live worklog | 🗓️ **queued — goes live Mon 2026-12-14** (`draft:false`; fact-checked 2026-12-07, see §9) |
+| C1 | Anything not in IaC will drift: the silent paper→live revert | a deploy reverted prod out-of-band; fix = declarative | ADR-013; live worklog | 🗓️ **queued — goes live Mon 2026-12-28** (`draft:false`; fact-checked 2026-12-07, see §9) |
 | C2 | Never deploy a stateful service off-hours | the deployment circuit-breaker rollback trap | fargate-spot notes; worklog | **draft+visuals ✅ (EN+ES, 3 diagramas + callout + refs, en review)** |
 | C3 | CodeBuild runs in dash, not bash | the `${PIPESTATUS[0]}` bug that hid every result | codebuild-buildspec notes | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
 | C4 | Killing static AWS keys: keyless CI with GitHub OIDC | short-lived tokens, no secrets in CI | deploy workflow; security | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
@@ -88,7 +88,7 @@
 ### Cluster E — The honest quant-research saga ⭐ (signature series)
 | ID | Working title (EN) | Hook / angle | Source | Status |
 |---|---|---|---|---|
-| E1 | I tried to find a trading edge and failed 7 times — and that's the point | overview/capstone of the program | ADR-026/027; case study §6 | ✅ **published** (2026-06-23) |
+| E1 | I tried to find a trading edge and failed 7 times — and that's the point | overview/capstone of the program | ADR-026/027; case study §6 | ✅ **published** (2026-06-23) · 📧 emailed Mon 2026-12-21 (corrected 2026-12-08, see §9) |
 | E2 | Pre-registration for backtests: how to not fool yourself | freeze the hypothesis in git before you run it | research-discipline notes; charter | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + code + refs, en review)** |
 | E3 | Survivorship bias is sneakier than you think | the GO that became a NO-GO on point-in-time data | ADR-018/021 | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
 | E4 | The $0 control test: when a t=5.7 'edge' is just beta | market-neutral diagnostic kills a fragile signal | ADR-025/026 | **draft+visuals ✅ (EN+ES, 4 diagramas + callout + refs, en review)** |
@@ -111,9 +111,11 @@
 > Interleaves clusters so the blog reads varied, front-loads the strongest differentiators and broad-appeal
 > pieces, and keeps the signature research series (E) as a recurring monthly anchor. Dates are slots, not commitments.
 >
-> **Restart (2026-12-07).** Weeks 0–1 went live in June 2026 and nothing was queued after that. The queue resumes
-> at week 2: **C1 on Monday 2026-12-14**, then one slot per Monday in this order (wk 3 = 12-21, wk 4 = 12-28,
-> wk 5 = 2027-01-04, …). A post takes its slot only after the pre-publication review in §9.
+> **Restart (2026-12-08).** Weeks 0–1 went live on the site in June 2026, but no post was ever emailed. The
+> newsletter therefore starts from the first post: **A0 is emailed on Monday 2026-12-14 and E1 on 2026-12-21**
+> (both stay live with their June dates). The queue then resumes at week 2: **C1 on Monday 2026-12-28**, and one
+> slot per Monday in this order (wk 3 = 2027-01-04, wk 4 = 01-11, wk 5 = 01-18, …). A post takes its slot only
+> after the pre-publication review in §9.
 
 | Wk | ID | Title | Cluster |
 |---|---|---|---|
@@ -179,10 +181,12 @@ keeping a buffer of several `ready` posts ahead of the weekly cadence.
 **How a post is published.** A post is live in prod when `draft: false` **and**
 its `pubDate` has arrived (`<= build time`). To queue next week's post: set
 `draft: false` + a future **Monday** `pubDate`. A scheduled rebuild reveals it.
+A post that was already live before the newsletter existed is emailed on its
+`newsletterDate` (frontmatter); only `/newsletter.xml` reads that field.
 
 **Phase 0 — foundation (DONE).**
 - `src/utils/posts.ts` — `isPublished()` / `getPublishedPosts()` (draft + date gate; dev shows everything).
-- Feeds: `/rss.xml` (EN), `/es/rss.xml` (ES), `/newsletter.xml` (bilingual, pairs EN+ES by `pubDate`).
+- Feeds: `/rss.xml` (EN), `/es/rss.xml` (ES), `/newsletter.xml` (bilingual, pairs EN+ES by `pubDate`; an item is dated, and appears, on the day its post is emailed).
 - `.github/workflows/weekly-publish.yml` — Monday 00:09 UTC cron → Vercel Deploy Hook (`workflow_dispatch` for manual). Early on purpose: scheduled runs start hours late. GitHub disables it after 60 days without repository activity; re-enable with `gh workflow enable weekly-publish.yml`.
 - `socialEN` frontmatter field — optional pre-written hook for the social leg.
 
@@ -190,8 +194,11 @@ its `pubDate` has arrived (`<= build time`). To queue next week's post: set
 **RSS-to-email** reads `/newsletter.xml`, weekly Monday 13:00 UTC → one bilingual
 email (EN top, ES below), created as a **draft** for the first sends, auto-send
 later. The operator reported it configured on 2026-12-07; that cannot be checked
-from the repo, so C1 on 2026-12-14 is the end-to-end test. Still open:
-custom-domain sending (SPF/DKIM/DMARC in Route53) for deliverability.
+from the repo, so the first issue (A0, 2026-12-14) is the end-to-end test. Two
+facts from Buttondown's documentation shape the feed: it ignores items dated
+before the feed was connected, and it tells items apart by `guid`. The email
+template should render `item.content`, which carries the bilingual body. Still
+open: custom-domain sending for deliverability.
 
 **Phase 2 — social (blocked on accounts).** Create LinkedIn Company Page + X
 `@mizolutions`. Connect a scheduler (Publer/Buffer). English-only posts; copy
@@ -231,7 +238,7 @@ goes out (brand rule: IA propone, humano dispone).
 | B1 (wk 4) | Says nothing about the nightly shutdown cancelling queued entry orders (a known defect); links to C2 (wk 16) | open — needs a paragraph |
 | D1 (wk 7) | Presents TimescaleDB as the production store. Production ran plain PostgreSQL; hypertables existed only in development and CI | open — needs a rewrite or a reframe |
 | 30 drafts | Footer says "a real, live system" | open |
-| E1 (published) | Said all three defensive overlays reduced drawdown (two did; dual momentum made it worse); that the momentum GO was "comfortably above SPY" and lasted "about a day" (thin margin, about two and a half days); that the stop-rule was fixed before the first run (it was fixed before the fourth hypothesis); and described the earnings-drift test as using earnings surprises (it used a price-jump proxy). Intro and footer said the system is live | fixed 2026-12-07 ([#4](https://github.com/mizolutions/site/pull/4)) |
+| E1 (published) | Said all three defensive overlays reduced drawdown (two did; dual momentum made it worse); that the momentum GO was "comfortably above SPY" and lasted "about a day" (thin margin, about two and a half days); that the stop-rule was fixed before the first run (it was fixed before the fourth hypothesis); and described the earnings-drift test as using earnings surprises (it used a price-jump proxy). Intro and footer said the system is live | fixed 2026-12-08 ([#4](https://github.com/mizolutions/site/pull/4)) |
 | 12 drafts | 28 links (14 EN + 14 ES) to posts scheduled later: A1→A2, B1→C2, C3→C2, D1→D2/D6, A2→A3, B2→A5, D3→D4/A6, F1→F2, F3→D6, D2→E7, D5→D6, F2→F4 | open |
-| A0 (published) | Metric names were illustrative, not the ones the system published; a slippage alert that never existed; two SLOs that were not the ones defined, and an error budget for every SLO (only the availability SLOs had one); "we killed more alarms than we added" (not supported); a tracing section that implied distributed tracing, which the system never had | fixed 2026-12-07 ([#4](https://github.com/mizolutions/site/pull/4)) |
+| A0 (published) | Metric names were illustrative, not the ones the system published; a slippage alert that never existed; two SLOs that were not the ones defined, and an error budget for every SLO (only the availability SLOs had one); "we killed more alarms than we added" (not supported); a tracing section that implied distributed tracing, which the system never had | fixed 2026-12-08 ([#4](https://github.com/mizolutions/site/pull/4)) |
 | Site | On blog posts the header language switch and the `hreflang` alternates point to `/<lang>/blog/<same-slug>`, a 404 because EN and ES slugs differ | fixed 2026-12-07 ([#3](https://github.com/mizolutions/site/pull/3)) |

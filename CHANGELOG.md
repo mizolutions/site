@@ -12,8 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **C1 queued for Monday 2026-12-14 — first newsletter end-to-end test.**
-  `anything-not-in-iac-drifts` / `lo-que-no-esta-en-iac-deriva` set to `draft:false` + `pubDate: 2026-12-14` after
+- **The newsletter starts from the first post.** No post had been emailed, so
+  the two posts that have been live since June go out first, one per Monday
+  (2026-12-14 and 2026-12-21), and the queued post follows on 2026-12-28. New
+  optional `newsletterDate` in the post frontmatter: `/newsletter.xml` dates an
+  item by the day its post is emailed and gives a re-issued post a `guid` of
+  its own, because Buttondown ignores items dated before the feed was
+  connected. The blog pages and the other two feeds keep the original dates.
+- **C1 queued for Monday 2026-12-28.**
+  `anything-not-in-iac-drifts` / `lo-que-no-esta-en-iac-deriva` set to `draft:false` + `pubDate: 2026-12-28` after
   a fact-check against the project record: the paper window was most of one day (not "days"), no order was placed
   on paper, the out-of-band scripts were kept for emergencies (not deleted), the link to an unpublished sibling now
   points to published posts, and the post no longer says the system is live.
