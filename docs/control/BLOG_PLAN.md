@@ -230,7 +230,8 @@ goes out (brand rule: IA propone, humano dispone).
 | A1 (wk 3) | Links to A2 (wk 8) | open |
 | B1 (wk 4) | Says nothing about the nightly shutdown cancelling queued entry orders (a known defect); links to C2 (wk 16) | open — needs a paragraph |
 | D1 (wk 7) | Presents TimescaleDB as the production store. Production ran plain PostgreSQL; hypertables existed only in development and CI | open — needs a rewrite or a reframe |
-| 30 drafts + E1 (published) | Footer says "a real, live system" | open |
+| 30 drafts | Footer says "a real, live system" | open |
+| E1 (published) | Said all three defensive overlays reduced drawdown (two did; dual momentum made it worse); that the momentum GO was "comfortably above SPY" and lasted "about a day" (thin margin, about two and a half days); that the stop-rule was fixed before the first run (it was fixed before the fourth hypothesis); and described the earnings-drift test as using earnings surprises (it used a price-jump proxy). Intro and footer said the system is live | fixed 2026-12-07 ([#4](https://github.com/mizolutions/site/pull/4)) |
 | 12 drafts | 28 links (14 EN + 14 ES) to posts scheduled later: A1→A2, B1→C2, C3→C2, D1→D2/D6, A2→A3, B2→A5, D3→D4/A6, F1→F2, F3→D6, D2→E7, D5→D6, F2→F4 | open |
-| A0 (published) | "`slippage_bps` — measured per fill, alerted above 30 bps": no such alert existed, and the measured value was never stored | open — already live, needs the operator's OK |
+| A0 (published) | Metric names were illustrative, not the ones the system published; a slippage alert that never existed; two SLOs that were not the ones defined, and an error budget for every SLO (only the availability SLOs had one); "we killed more alarms than we added" (not supported); a tracing section that implied distributed tracing, which the system never had | fixed 2026-12-07 ([#4](https://github.com/mizolutions/site/pull/4)) |
 | Site | On blog posts the header language switch and the `hreflang` alternates point to `/<lang>/blog/<same-slug>`, a 404 because EN and ES slugs differ | fixed 2026-12-07 ([#3](https://github.com/mizolutions/site/pull/3)) |
