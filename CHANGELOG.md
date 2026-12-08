@@ -63,6 +63,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and Route53 zone-id (RAID R-07) — a conscious accept/redact decision is tracked
   as S-11. Fixed the README license section (was "Private").
 
+### Fixed
+- **Language switch and `hreflang` on blog posts.** Both pointed to
+  `/<other-lang>/blog/<same-slug>`, a 404, because the EN and ES versions of a
+  post have different slugs. A post page now passes its translation's own path
+  (the two versions are paired by `pubDate`, as `/newsletter.xml` already does).
+  A post with no published translation gets no `hreflang` for that language and
+  its switch goes to that language's home.
+
 ## [0.1.0] — 2026-06-16
 
 Initial public landing, live on `https://mizolutions.com`.

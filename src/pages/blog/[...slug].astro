@@ -1,22 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
-import { getPublishedPosts } from '../../utils/posts';
+import { getPublishedPosts, findTranslation } from '../../utils/posts';
 import { ui, localizeUrl } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts('en');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const translations = await getPublishedPosts('es');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, translation: findTranslation(post, translations) },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, translation } = Astro.props;
 const { Content } = await render(post);
 const lang = 'en' as const;
 const t = ui[lang].blog;
 const fmt = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+// EN and ES slugs differ, so the language switch and hreflang need the translation's own path.
+const alternates = {
+  en: localizeUrl(`/blog/${post.id}`, 'en'),
+  es: translation && localizeUrl(`/blog/${translation.id}`, 'es'),
+};
 ---
 
-<Base lang={lang} title={`${post.data.title} — Mizolutions`} description={post.data.description}>
+<Base
+  lang={lang}
+  title={`${post.data.title} — Mizolutions`}
+  description={post.data.description}
+  alternates={alternates}
+>
   <article class="container post">
     <a class="post__back" href={localizeUrl('/blog', lang)}>{t.backToList}</a>
     <p class="kicker">{fmt.format(post.data.pubDate)}</p>
