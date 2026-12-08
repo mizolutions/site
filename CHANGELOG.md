@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **C1 queued for Monday 2026-12-14 — first newsletter end-to-end test.**
+  `anything-not-in-iac-drifts` / `lo-que-no-esta-en-iac-deriva` set to `draft:false` + `pubDate: 2026-12-14` after
+  a fact-check against the project record: the paper window was most of one day (not "days"), no order was placed
+  on paper, the out-of-band scripts were kept for emergencies (not deleted), the link to an unpublished sibling now
+  points to published posts, and the post no longer says the system is live.
+  [BLOG_PLAN §9](docs/control/BLOG_PLAN.md) adds the pre-publication checklist and the findings for the rest of
+  the queue.
 - **Weekly publish automation — Phase 0 (foundation).** RSS feeds (`/rss.xml`
   EN, `/es/rss.xml` ES, and a bilingual `/newsletter.xml` that pairs each post's
   EN+ES versions by `pubDate` for Buttondown RSS-to-email). Centralized publish
