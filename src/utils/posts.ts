@@ -25,3 +25,12 @@ export async function getPublishedPosts(lang?: Lang): Promise<Post[]> {
   );
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
+
+/**
+ * The version of `post` among `candidates` (the posts of another language).
+ * EN and ES versions have different slugs, so they are paired by identical
+ * `pubDate` — the same rule `/newsletter.xml` uses.
+ */
+export function findTranslation(post: Post, candidates: Post[]): Post | undefined {
+  return candidates.find((p) => p.data.pubDate.valueOf() === post.data.pubDate.valueOf());
+}
