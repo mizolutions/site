@@ -11,10 +11,10 @@ Every team says they have observability. Most of them have logs. Those are not
 the same thing — and the gap between them is exactly where 3 a.m. incidents are
 born.
 
-I learned the difference instrumenting **Trinitrade**, a live algorithmic
-trading system where a missed signal or a silent failure has a dollar cost,
-measured in real time. Here is how we went from _storing logs_ to being able to
-_ask new questions about production without shipping new code_.
+I learned the difference instrumenting **Trinitrade**, at the time a live
+algorithmic trading system, where a missed signal or a silent failure has a
+dollar cost, measured in real time. Here is how we went from _storing logs_ to
+being able to _ask new questions about production without shipping new code_.
 
 ## 1. The logs-as-observability trap
 
@@ -33,13 +33,17 @@ _how often_, _how slow_, or _why this particular order_.
 
 In a trading system the critical path is the order lifecycle:
 `signal → risk check → broker submit → fill → reconciliation`. We instrument
-each hop with **structured events**, not free text:
+each hop with **metrics and structured events**, not free text:
 
-- `order_submit_latency_ms` — the number behind every latency SLO.
-- `slippage_bps` — measured per fill, alerted above 30 bps.
-- fill / reject ratio — a leading indicator of broker or strategy trouble.
-- `risk_rejections_total` — the Risk Manager halting anomalous orders.
-- reconciliation discrepancies — which must be **0**, always.
+- `BrokerCallDuration` — every order submit to the broker, timed. Its p95 is
+  the latency SLO.
+- slippage in basis points — computed on every fill and written to the log. It
+  never became a metric or an alert.
+- `RiskCheckOutcome` — every Risk Manager decision, bucketed by reason.
+- the order funnel — approved, submitted, filled. Approvals with no submits are
+  a leading indicator of broker or strategy trouble.
+- `ReconciliationRuns` — every pass that compares broker state with local
+  state. Failures must be **0**, always.
 
 The rule: every number you would put in an alert has to be a first-class metric,
 and every log line is structured JSON with a stable key set. **Cardinality
@@ -51,23 +55,29 @@ complete first cut.
 ## 3. From metrics to SLOs and actionable alerts
 
 Metrics are inert until they have a target. We define **SLOs**: p95
-order-submit latency under a fixed budget, reconciliation discrepancies equal to
-zero, signal-to-submit success ratio above a threshold. Each SLO gets an error
-budget — and, the part most teams skip, **every alert must be actionable and map
-to a runbook**. If a page fires and the runbook is "look around until you find
-it", that is not an alert, it is an interruption.
+order-submit latency under a fixed budget, zero failed reconciliation runs per
+day, a heartbeat from the strategy runner. The availability SLOs get an error
+budget; the others are tied to alarms — and, the part most teams skip, **every
+alert must be actionable and map to a runbook**. If a page fires and the runbook
+is "look around until you find it", that is not an alert, it is an interruption.
 
-We killed more alarms than we added. A CloudWatch alarm on a never-published
-metric with `treatMissingData: breaching` will page you forever for nothing; a
-long-period alarm evaluated at bucket boundaries will _stay_ red long after
-you've fixed the cause. **Alert hygiene is observability work.**
+Some of our best alarm work was fixing alarms, not adding them. A CloudWatch
+alarm on a never-published metric with `treatMissingData: breaching` will page
+you forever for nothing; a long-period alarm evaluated at bucket boundaries
+will _stay_ red long after you've fixed the cause. **Alert hygiene is
+observability work.**
 
 ## 4. Closing the loop — traces and post-mortems
 
 The final pillar is tracing. When one order misbehaves, you don't want to grep
-five services — you want the causal timeline of _that_ order across Fargate
-tasks and the event bus. Distributed tracing turns "something was slow" into
-"the broker call on this order took 1.8s at 21:30:04".
+five services — you want the causal timeline of _that_ order. Distributed
+tracing turns "something was slow" into "the broker call on this order took
+1.8s at 21:30:04".
+
+Trinitrade never had distributed tracing: its order path ran inside a single
+service. The timeline of an order came from an audit log that records every
+state change (created, submitted, accepted, filled, rejected), next to
+structured log events that carry the order ID.
 
 Instrumentation is also what makes a post-mortem **blameless and useful**: you
 reconstruct what happened from data, not memory. And that is the meta-point —
