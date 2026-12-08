@@ -200,3 +200,35 @@ goes out (brand rule: IA propone, humano dispone).
 1. Vercel → Settings → Git → Deploy Hooks (branch `main`) → copy URL → repo Secret `VERCEL_DEPLOY_HOOK`.
 2. (Phase 1) Buttondown approved → enable RSS-to-email add-on.
 3. (Phase 2) Create LinkedIn Page + X, pick scheduler, connect OAuth.
+
+## 9. Pre-publication review (added 2026-12-08)
+
+> The drafts were written in June 2026, in the present tense of a system that was still deployed. Since then the
+> project was concluded, its infrastructure was deleted, and a post-closure audit corrected several public claims
+> (see [Known defects](https://github.com/mizolutions/trinitrade#known-defects-post-closure-audit) in the public
+> README). Every draft gets one more pass before it takes its slot in §5.
+
+**Checklist (per post, both languages):**
+
+1. **Facts against the record.** Dates, durations and "what happened" are checked against the project's dated
+   records and against the public known-defects list. A post must not say a mechanism worked if the audit found
+   it never ran.
+2. **Status.** Nothing implies the system is still running. The footer uses the concluded wording (as in F4 and C1).
+3. **Links.** Every `/blog/...` link points to a post that is already live. `npm run dev` does not catch this,
+   because it serves drafts.
+4. **Brand rules (§2).** No P&L, no account IDs or ARNs.
+5. **Build.** `astro check` 0/0/0 and a production build with `TZ=UTC` (Vercel builds in UTC; a local build in
+   another timezone prints post dates one day early).
+
+**Findings from the first pass (2026-12-08):**
+
+| Post | Finding | State |
+|---|---|---|
+| C1 (wk 2) | Said "for days" (it was most of one day), "trading on the paper account" (no order was placed there) and "delete the out-of-band path entirely" (the emergency scripts were kept); linked to unpublished E2; footer and intro said the system is live | fixed, queued |
+| A1 (wk 3) | Links to A2 (wk 8) | open |
+| B1 (wk 4) | Says nothing about the nightly shutdown cancelling queued entry orders (a known defect); links to C2 (wk 16) | open — needs a paragraph |
+| D1 (wk 7) | Presents TimescaleDB as the production store. Production ran plain PostgreSQL; hypertables existed only in development and CI | open — needs a rewrite or a reframe |
+| 30 drafts + E1 (published) | Footer says "a real, live system" | open |
+| 12 drafts | 28 links (14 EN + 14 ES) to posts scheduled later: A1→A2, B1→C2, C3→C2, D1→D2/D6, A2→A3, B2→A5, D3→D4/A6, F1→F2, F3→D6, D2→E7, D5→D6, F2→F4 | open |
+| A0 (published) | "`slippage_bps` — measured per fill, alerted above 30 bps": no such alert existed, and the measured value was never stored | open — already live, needs the operator's OK |
+| Site | On blog posts the header language switch and the `hreflang` alternates point to `/<lang>/blog/<same-slug>`, a 404 because EN and ES slugs differ | open — bug, predates this pass |
