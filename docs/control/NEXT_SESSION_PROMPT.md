@@ -6,7 +6,7 @@
 > cada sesión. Fuente de verdad: [CONTROL_TOWER.md](CONTROL_TOWER.md) +
 > [RAID.md](RAID.md) + [ROADMAP.md](ROADMAP.md).
 >
-> **▶️ ESTADO (cierre 2026-12-08):** el sitio está **LIVE en `https://mizolutions.com`**
+> **▶️ ESTADO (cierre 2026-12-09):** el sitio está **LIVE en `https://mizolutions.com`**
 > (Astro 5 estático en Vercel, bilingüe EN/ES, DNS Route53→Vercel + SSL). Repo
 > `mizolutions/site` **público**, árbol limpio, build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
 > **Sesiones 2026-12-07 y 2026-12-08** (las primeras desde julio): (1) **caso de estudio de Trinitrade corregido**
@@ -16,6 +16,9 @@
 > C1 el 2026-12-28** (C1 se contrastó con la bitácora en #2). (5) **Cron reactivado** (GitHub lo desactivó el
 > 2026-09-07 por inactividad) y movido a **lunes 00:09 UTC**; hook probado, HTTP 201. (6) El operador dio por
 > configurado **RSS-to-email en Buttondown**; desde el repo no se puede comprobar.
+> **Sesión 2026-12-09:** la página de CV `/misael` recibe accesos visibles (#7, RAID D-14): elemento en el menú,
+> enlace en el footer y bloque `#about` en la home. El PDF del CV sigue desactualizado; lo regenera el operador
+> (RAID S-24).
 >
 > **▶️ FOCO PRÓXIMA SESIÓN:** (a) **resultado de la prueba del lunes 2026-12-14** (§3): ¿apareció A0 en
 > `/newsletter.xml`?, ¿creó Buttondown el borrador?; (b) **siguiente de la cola** — A1 (2027-01-04) y B1
@@ -54,7 +57,7 @@ los preparas y me pides OK antes de aplicar a producción.
 
 ## 2. Estado al cerrar (verificar con `git status -sb`)
 - `main` en sync, build verde (13 páginas + 3 feeds RSS; 15 cuando salga C1), `astro check` 0/0/0.
-- **0 incidencias bloqueantes.** Páginas: home, blog, **`/misael` (CV)**, **`/trinitrade` (caso de estudio)**, todas EN+ES.
+- **0 incidencias bloqueantes.** Páginas: home, blog, **`/misael` (CV, enlazada desde el menú, el footer y la home)**, **`/trinitrade` (caso de estudio)**, todas EN+ES.
 - **Caso de estudio**: corregido el 2026-12-07 tras la auditoría post-cierre del repo de trading (RAID D-09). Pendientes derivados en S-24 (CV en PDF, borrador D1).
 - **SEO**: JSON-LD + Google Search Console verificado (TXT) + sitemap + 3 feeds RSS + OG image. `hreflang` de los posts corregido (#3).
 - **Blog**: **2 posts LIVE** (A0 + E1, corregidos el 2026-12-08) + **C1 encolado para 2026-12-28** + 31 drafts. Cada borrador ya tiene su lunes según [BLOG_PLAN §5](BLOG_PLAN.md) (2027-01-04 → 2027-08-02). Publicar el siguiente = revisión previa ([BLOG_PLAN §9](BLOG_PLAN.md)) + `draft:false`; si se le pasó su lunes, darle uno **futuro** (lo revela el rebuild del lunes). Los enlaces a posts aún no publicados salen como texto hasta que el destino está vivo.
@@ -89,6 +92,9 @@ los preparas y me pides OK antes de aplicar a producción.
    (`v=DMARC1; p=none; rua=mailto:ping@mizolutions.com`).
 
 ## 4. Otros pendientes (ver [ROADMAP](ROADMAP.md) → Now/Next)
+- **S-24 (humano):** regenerar el PDF del CV desde su original en Google Docs (lista de correcciones en
+  [RAID S-24](RAID.md)) y reemplazar `public/MisaelTenorio_DevOps_SRE.pdf`. Si cambia el nombre del archivo,
+  actualizar `CV_PDF_HREF` en `src/consts.ts`.
 - **S-21 / S-22 (humano):** crear LinkedIn page + X `@mizolutions`. Al existir,
   **descomentar las 2 líneas** ya listas en `src/consts.ts` (vuelven al footer).
 - **S-11 (decisión):** account-id `520999258244` + zona `Z0623…` aparecen en docs

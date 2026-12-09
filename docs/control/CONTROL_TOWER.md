@@ -5,9 +5,21 @@
 > **Owner:** tú (single operator). **Cadencia:** actualizar al inicio Y al cierre
 > de cada sesión que toque el sitio.
 >
-> **Última actualización:** 2026-12-08 (**posts publicados corregidos; el newsletter arranca desde el primer post el lunes 2026-12-14**). El sitio
+> **Última actualización:** 2026-12-09 (**la página de CV `/misael` recibe accesos visibles: menú, footer y bloque en la home**). El sitio
 > sigue **LIVE en `https://mizolutions.com`** (Astro 5 estático en Vercel, bilingüe EN/ES). Repo
 > `mizolutions/site` (**público**), build verde (13 páginas + 3 feeds RSS), `astro check` 0/0/0.
+>
+> **🟢 Sesión 2026-12-09 — la página de CV deja de estar sin enlazar.**
+> El operador no encontraba en el sitio el apartado donde se presenta y ofrece su CV. La página existe desde el
+> 2026-06-23 (`/misael` y `/es/misael`, con su botón para descargar el PDF), pero ninguna parte visible del sitio
+> enlazaba hacia ella: solo el JSON-LD y el bloque de referencias de uno de los dos posts publicados. Con el OK del
+> operador ([#7](https://github.com/mizolutions/site/pull/7), RAID D-14) recibe tres accesos: un elemento «About» /
+> «Sobre mí» en el menú del header; el mismo enlace en el footer, porque el menú se oculta a 820 px o menos y no hay
+> menú móvil; y un bloque `#about` en la home, entre el método y el newsletter, con un botón a la página y otro al
+> PDF. Validado antes de fusionar sobre el build local: `astro check` 0/0/0; feeds, sitemap y PDF idénticos byte a
+> byte; header medido en 13 anchos. En esa medición el menú en español se partía en dos líneas entre 821 y unos
+> 850 px, y por eso el header compacta su espaciado hasta 880 px. **Queda del lado del operador:** regenerar el PDF
+> del CV, que sigue desactualizado (RAID S-24).
 >
 > **🟢 Sesión 2026-12-08 — los dos posts publicados, corregidos; el newsletter empieza por el primero.**
 > (1) **A0 y E1 corregidos** ([#4](https://github.com/mizolutions/site/pull/4)) tras contrastarlos línea por línea
@@ -207,13 +219,13 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 
 | Hecho | Valor |
 |---|---|
-| Repo | `mizolutions/site` (**público**, build-in-public), `main` al día con #1–#6 (2026-12-08) |
+| Repo | `mizolutions/site` (**público**, build-in-public), `main` al día con #1–#7 (2026-12-09) |
 | Local | `/home/dc-user/workspace/mizolutions-site` (sibling del trading-system, **fuera** del workspace VS Code) — clon limpio del 2026-12-08; cualquier otro clon anterior a esa fecha está desfasado: volver a clonar (D-12) |
 | Stack | Astro 5 estático, TypeScript, CSS tokens a mano, i18n EN/ES |
 | Hosting | Vercel (plan **Hobby** — ⚠️ uso comercial pide **Pro** por ToS) |
 | Dominio | `mizolutions.com` → `A 216.198.79.1` (Vercel), zona Route53 `Z062327723TCUEVA9TY8M` en cuenta PROD trading `520999258244` |
 | Dominio técnico | `miz0.com` = backend/dashboards (Route53/CDK del trading-system) — **NO se toca desde aquí** |
-| Páginas | home, blog (**2 posts live: A0 + E1**, **C1 encolado para 2026-12-28**, 31 drafts EN+ES), **`/misael` (CV)**, **`/trinitrade` (caso de estudio)** — todas EN+ES (13 páginas en build prod, 15 cuando salga C1; los drafts/futuros NO entran) |
+| Páginas | home, blog (**2 posts live: A0 + E1**, **C1 encolado para 2026-12-28**, 31 drafts EN+ES), **`/misael` (CV, enlazada desde el menú, el footer y la home)**, **`/trinitrade` (caso de estudio)** — todas EN+ES (13 páginas en build prod, 15 cuando salga C1; los drafts/futuros NO entran) |
 | Feeds / automatización | `/rss.xml` (EN), `/es/rss.xml` (ES), `/newsletter.xml` (bilingüe, para Buttondown). Gate por `draft`+`pubDate` en `src/utils/posts.ts`. `/newsletter.xml` fecha cada ítem el día de su envío (`newsletterDate` para posts que ya estaban publicados). Cron **lunes 00:09 UTC** en `.github/workflows/weekly-publish.yml` (**ACTIVO** ✅ — reactivado 2026-12-07, secret `VERCEL_DEPLOY_HOOK` probado HTTP 201; GitHub lo desactiva tras 60 días sin actividad; un paso keepalive lo re-habilita en cada corrida, y a mano es `gh workflow enable weekly-publish.yml`). Guard de enlaces a posts no publicados en `src/utils/rehype-unpublished-links.mjs`. Diseño en [BLOG_PLAN §8](BLOG_PLAN.md) |
 | SEO | robots + sitemap + canonical + hreflang + OG + **JSON-LD** (Person/Org/WebSite/TechArticle); Google Search Console verificado (TXT) |
 | Build | `npm run build` (+ sitemap), `npm run dev` (preview), `npx astro check` (tipos) |
@@ -225,6 +237,7 @@ Estado: 🟢 OK · 🟡 atención · 🔴 acción inmediata · ⚪ sin datos
 
 | Fecha | Resumen | `main` |
 |---|---|---|
+| 2026-12-09 | **La página de CV `/misael` recibe accesos visibles** (#7, D-14): elemento en el menú, enlace en el footer y bloque `#about` en la home. Estaba publicada desde junio sin ningún enlace visible. Pendiente del operador: regenerar el PDF del CV (S-24) | #7 |
 | 2026-12-08 | **A0 y E1 corregidos** contra el código y los ADR del proyecto (#4) + **newsletter desde el primer post**: A0 el 12-14, E1 el 12-21, C1 el 12-28 (#5, D-11) + historial reescrito (D-12) + guard de enlaces, keepalive y calendario de la cola recuperados (#6, D-13) | #4–#6 |
 | 2026-12-07 | **Caso de estudio corregido** tras la auditoría post-cierre (#1) + **cambio de idioma y `hreflang` de los posts** (#3) + **C1 encolado para 2026-12-14** con revisión previa (#2, [BLOG_PLAN §9](BLOG_PLAN.md)) + **cron reactivado y movido a lunes 00:09 UTC** | #1–#3 |
 | 2026-06-23 | **Portfolio Trinitrade** (`/trinitrade` TOC + 8 diagramas SVG + repo links) + **CV `/misael` EN+ES** (Speaking + Download PDF) + **SEO JSON-LD** + **Search Console verificado** + newsletter endpoint fix (S-03 en revisión) + **plan de blog (BLOG_PLAN, 33 candidatos)** + **draft E1** | `bddfd46` |
