@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { CV_PDF_HREF } from '../consts';
 
 const lang = 'en' as const;
 
@@ -213,7 +214,7 @@ const jsonLd = {
         <li><a href={contact.linkedin} rel="noopener">{contact.linkedinLabel}</a></li>
         <li><a href={contact.site} rel="noopener">{contact.siteLabel}</a></li>
       </ul>
-      <a class="btn btn--ghost cv__download" href="/MisaelTenorio_DevOps_SRE.pdf" download>
+      <a class="btn btn--ghost cv__download" href={CV_PDF_HREF} download>
         Download PDF ↓
       </a>
     </header>

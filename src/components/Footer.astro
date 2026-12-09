@@ -1,5 +1,5 @@
 ---
-import { SITE, SOCIALS } from '../consts';
+import { SITE, SOCIALS, ABOUT_ROUTE } from '../consts';
 import { ui, localizeUrl, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -19,7 +19,8 @@ const year = new Date().getFullYear();
       </a>
       <p class="muted">{t.tagline}</p>
     </div>
-    <nav class="site-footer__socials" aria-label="Social">
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href={localizeUrl(ABOUT_ROUTE, lang)}>{ui[lang].nav.about}</a>
       {SOCIALS.map((s) => <a href={s.href} rel="me noopener">{s.label}</a>)}
     </nav>
   </div>
@@ -58,17 +59,17 @@ const year = new Date().getFullYear();
   .logo__caret {
     color: var(--accent);
   }
-  .site-footer__socials {
+  .site-footer__links {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
     font-family: var(--font-mono);
     font-size: var(--step--1);
   }
-  .site-footer__socials a {
+  .site-footer__links a {
     color: var(--text-muted);
   }
-  .site-footer__socials a:hover {
+  .site-footer__links a:hover {
     color: var(--accent);
   }
   .site-footer__legal {

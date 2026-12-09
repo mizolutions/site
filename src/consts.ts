@@ -19,6 +19,12 @@ export const SITE = {
 export const CONTACT_HREF =
   import.meta.env.PUBLIC_CONTACT_HREF ?? 'mailto:ping@mizolutions.com';
 
+/** Canonical route of the CV / about page. Localize it with `localizeUrl`. */
+export const ABOUT_ROUTE = '/misael';
+
+/** Downloadable CV in `public/`. One PDF for both locales. */
+export const CV_PDF_HREF = '/MisaelTenorio_DevOps_SRE.pdf';
+
 /** Buttondown username used by the newsletter embed form action. */
 export const BUTTONDOWN_USERNAME =
   import.meta.env.PUBLIC_BUTTONDOWN_USERNAME ?? 'mizolutions';

@@ -12,6 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **The CV page is reachable from the rest of the site.** `/misael` and
+  `/es/misael` had been live since 2026-06-23, but nothing visible linked to
+  them from the home, the header or the footer: only JSON-LD and the reference
+  block of one of the two published posts did. Added an "About" / "Sobre mí"
+  item to the header nav, the same link in the footer (the header nav is hidden
+  at 820px and below), and an `#about` section on the home, between the method
+  and the newsletter, with a button to the CV page and another to the PDF.
+  `ABOUT_ROUTE` and `CV_PDF_HREF` in `src/consts.ts` are the single source for
+  both paths. The header tightens its spacing between 821px and 880px so that
+  the five items of the Spanish nav stay on one line.
 - **Links to posts that are not live yet are unwrapped in production.** Queued
   posts link to siblings that publish later (28 links in 12 posts). A rehype
   plugin (`src/utils/rehype-unpublished-links.mjs`) turns such a link into plain

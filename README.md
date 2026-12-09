@@ -53,7 +53,7 @@ src/
     global.css         Base/reset + utilities (.container, .btn, .prose, ...)
   layouts/Base.astro   <html> shell: head + header + footer
   components/          Header, Footer, LangSwitch, Hero, Services,
-                       CaseStudy, Methodology, Newsletter, BaseHead
+                       CaseStudy, Methodology, About, Newsletter, BaseHead
   content/
     config.ts          Blog collection schema
     blog/*.md          Posts (frontmatter: title, description, pubDate, lang,
@@ -61,6 +61,8 @@ src/
   pages/
     index.astro        EN home          /
     es/index.astro     ES home          /es
+    misael.astro       EN CV / about    /misael
+    es/misael.astro    ES CV / about    /es/misael
     blog/              EN blog          /blog, /blog/[slug]
     es/blog/           ES blog          /es/blog, /es/blog/[slug]
     404.astro
@@ -72,6 +74,13 @@ public/                favicon.svg, robots.txt (static, copied as-is)
 - **All on-page copy** lives in [`src/i18n/ui.ts`](./src/i18n/ui.ts) under
   `ui.en` and `ui.es`. Edit there — components read from it.
 - **Brand / links / contact:** [`src/consts.ts`](./src/consts.ts).
+- **CV page:** its copy lives in the page files themselves
+  ([`src/pages/misael.astro`](./src/pages/misael.astro) and
+  [`src/pages/es/misael.astro`](./src/pages/es/misael.astro)), not in `ui.ts`.
+  The header, the footer and the home's `#about` section link to it through
+  `ABOUT_ROUTE`. The downloadable PDF is
+  `public/MisaelTenorio_DevOps_SRE.pdf`; if the file name changes, update
+  `CV_PDF_HREF` in `src/consts.ts`.
 - **Accent color & type:** [`src/styles/tokens.css`](./src/styles/tokens.css)
   (`--accent`, the font stacks, the fluid scale).
 

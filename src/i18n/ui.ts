@@ -46,6 +46,7 @@ export const ui = {
       case: 'Case study',
       method: 'Method',
       writing: 'Writing',
+      about: 'About',
       contact: 'Contact',
     },
     hero: {
@@ -107,6 +108,13 @@ export const ui = {
         },
       ],
     },
+    about: {
+      kicker: 'About',
+      title: 'The engineer behind Mizolutions',
+      body: "I'm Misael Tenorio, a Senior DevOps & Site Reliability Engineer with 17 years in IT — 12 of them in SRE & DevOps. I architect high-availability cloud environments on AWS and Azure, with a focus on Infrastructure as Code, observability, and FinOps.",
+      ctaProfile: 'View my CV',
+      ctaPdf: 'Download PDF ↓',
+    },
     newsletter: {
       title: 'The Reliability Log',
       body: 'Field notes on cloud architecture, observability, and the incidents that taught me something. No growth hacks, no fluff — just engineering. One email when there is something worth your inbox.',
@@ -143,6 +151,7 @@ export const ui = {
       case: 'Caso de estudio',
       method: 'Método',
       writing: 'Blog',
+      about: 'Sobre mí',
       contact: 'Contacto',
     },
     hero: {
@@ -203,6 +212,13 @@ export const ui = {
           body: 'SLOs, trazas y runbooks se entregan con el sistema — no atornillados después del incidente.',
         },
       ],
+    },
+    about: {
+      kicker: 'Sobre mí',
+      title: 'El ingeniero detrás de Mizolutions',
+      body: 'Soy Misael Tenorio, Ingeniero Senior DevOps y SRE con 17 años en TI — 12 de ellos en SRE y DevOps. Diseño entornos cloud de alta disponibilidad en AWS y Azure, con foco en Infraestructura como Código, observabilidad y FinOps.',
+      ctaProfile: 'Ver mi CV',
+      ctaPdf: 'Descargar PDF ↓',
     },
     newsletter: {
       title: 'The Reliability Log',
